@@ -6,7 +6,7 @@ const person = {
   get name() {
     return `${this.firstName} ${this.lastName}`;
   },
-  role: "AI Engineer & Full Stack Developer",
+  role: "Senior Software Engineer (AI & Full Stack)",
   avatar: "/images/my_avatar.png",
   email: "deepakdevp@gmail.com",
   location: "Asia/Tokyo", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
@@ -95,7 +95,8 @@ const home = {
   subline: (
     <>
       I'm Deepak Dev — I build with AI. RAG systems, agentic workflows, and LLM-powered products.
-      Currently shipping AI at Medikabazaar and helping teams move faster with AI tools.
+      Currently a Senior Software Engineer at Rakuten in Tokyo, working on the merchant side of
+      Rakuten Ichiba.
       <br />
       Also learning Japanese (JLPT N5) こんにちは！
     </>
@@ -123,16 +124,17 @@ const about = {
     title: "Introduction",
     description: (
       <>
-        Deepak Dev Panwar is an AI Engineer & Full Stack Developer with 5+ years of experience
-        shipping production software. He builds LLM-powered products — RAG systems, agentic
-        workflows, MCP servers, and AI tooling — and helps engineering teams adopt AI practices in
-        their day-to-day work.
+        Deepak Dev Panwar is a Senior Software Engineer at Rakuten in Tokyo, Japan, working on the
+        merchant side of Rakuten Ichiba, one of Japan's largest online marketplaces. He has 6+ years
+        of experience shipping production software and builds LLM-powered products — RAG systems,
+        agentic workflows, MCP servers, and AI tooling — and helps engineering teams adopt AI
+        practices in their day-to-day work.
         <br />
         <br />
-        At Medikabazaar, India's largest B2B healthcare marketplace, Deepak shipped an AI-powered
-        invoice processing system using OpenAI vision models that eliminated 80% of manual data
-        entry across ₹100 Cr+ monthly GMV. He leads a 5-engineer team and has built platforms used
-        by 250K+ customers.
+        Before Rakuten, at Medikabazaar, India's largest B2B healthcare marketplace, Deepak shipped
+        an AI-powered invoice processing system using OpenAI vision models that eliminated 80% of
+        manual data entry across ₹100 Cr+ monthly GMV. He led a 5-engineer team and built platforms
+        used by 250K+ customers.
         <br />
         <br />
         Outside work, Deepak is actively learning Japanese (targeting JLPT N5 🇯🇵) and exploring
@@ -145,8 +147,20 @@ const about = {
     title: "Work Experience",
     experiences: [
       {
+        company: "Rakuten",
+        timeframe: "Jun 2026 – Present",
+        role: "Senior Software Engineer",
+        achievements: [
+          <>
+            Merchant-side engineering for Rakuten Ichiba, one of Japan's largest online
+            marketplaces. Based in Tokyo, Japan.
+          </>,
+        ],
+        images: [],
+      },
+      {
         company: "Medikabazaar",
-        timeframe: "Apr 2022 – Present",
+        timeframe: "Apr 2022 – Jun 2026",
         role: "SDE 2 / Full Stack Engineer",
         achievements: [
           <>
@@ -331,7 +345,7 @@ const currently = {
   items: [
     { label: "Building", value: "A RAG-powered chatbot for this portfolio" },
     { label: "Learning", value: "Agentic AI orchestration & MCP server design" },
-    { label: "Shipping", value: "AI invoice automation at Medikabazaar" },
+    { label: "Working", value: "Senior Software Engineer at Rakuten (Rakuten Ichiba), Tokyo" },
   ],
 };
 
