@@ -7,16 +7,15 @@ import classNames from "classnames";
 import { Background, Column, Flex, type opacity, type SpacingToken } from "@once-ui-system/core";
 import type { Metadata } from "next";
 import { Footer, Header, Providers } from "@/components";
-import { baseURL, dataStyle, effects, fonts, home, style } from "@/resources";
-import { buildMetadata } from "@/utils/seo";
+import { baseURL, dataStyle, effects, fonts, home, person, style } from "@/resources";
 
+// Site-wide defaults only. Each page sets its own canonical link and share tags, so a
+// route without metadata (the 404 page) does not inherit the home page's.
 export const metadata: Metadata = {
   metadataBase: new URL(baseURL),
-  ...buildMetadata({
-    title: home.title,
-    description: home.description,
-    path: home.path,
-  }),
+  title: home.title,
+  description: home.description,
+  openGraph: { siteName: person.name },
 };
 
 export default async function RootLayout({

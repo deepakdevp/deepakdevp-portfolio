@@ -5,7 +5,13 @@ import { ContactMe } from "@/components/ContactMe";
 import { JsonLd } from "@/components/JsonLd";
 import { Projects } from "@/components/work/Projects";
 import { about, currently, home, person, routes } from "@/resources";
-import { personSchema, websiteSchema } from "@/utils/seo";
+import { buildMetadata, personSchema, websiteSchema } from "@/utils/seo";
+
+export const metadata = buildMetadata({
+  title: home.title,
+  description: home.description,
+  path: home.path,
+});
 
 export default function Home() {
   return (

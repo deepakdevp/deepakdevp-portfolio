@@ -32,7 +32,7 @@ export async function generateMetadata({
   return buildMetadata({
     title: post.metadata.title,
     description: post.metadata.summary,
-    image: post.metadata.image,
+    image: post.metadata.image || post.metadata.images[0],
     path: `${work.path}/${post.slug}`,
     type: "article",
     publishedTime: post.metadata.publishedAt,
@@ -63,7 +63,7 @@ export default async function Project({
           description: post.metadata.summary,
           path: `${work.path}/${post.slug}`,
           publishedAt: post.metadata.publishedAt,
-          image: post.metadata.image,
+          image: post.metadata.image || post.metadata.images[0],
         })}
       />
       <Column maxWidth="xs" gap="16">
