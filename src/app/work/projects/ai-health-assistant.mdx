@@ -1,95 +1,52 @@
 ---
 title: "AI Health Assistant"
 publishedAt: "2026-03-07"
-summary: "A sophisticated AI-powered health assistant providing medical question-answering capabilities using Retrieval-Augmented Generation (RAG) with LangChain and Flask."
-images:
-  - "/images/projects/ai-health-assistant/cover.jpg"
+summary: "A medical question-answering chatbot that grounds its answers in a reference text, using retrieval-augmented generation with LangChain, Pinecone and Flask."
 tags:
-  - AI/ML
-  - LangChain
-  - Flask
   - RAG
-  - Healthcare
+  - LangChain
+  - Pinecone
+  - Flask
+  - Python
 team:
   - name: "Deepak Dev Panwar"
-    role: "Full Stack Developer"
-    avatar: "/images/avatar.jpg"
-    linkedIn: "https://linkedin.com/in/deepakdevp"
+    role: "Developer"
+    avatar: "/images/my_avatar.png"
+    linkedIn: "https://www.linkedin.com/in/deepak-dev-panwar-166187135/"
+link: "https://github.com/deepakdevp/ai-health-assistant-langchain"
 ---
 
 ## Overview
 
-The AI Health Assistant is a sophisticated healthcare application that combines the power of Large Language Models with Retrieval-Augmented Generation (RAG) to provide accurate, context-aware medical information. Built with LangChain and Flask, this application demonstrates advanced AI integration in healthcare technology.
+AI Health Assistant is a chatbot that answers health questions from a medical reference book instead of from the model's memory. It is a small, complete retrieval-augmented generation (RAG) pipeline: ingest a PDF, embed it, retrieve the relevant passages for each question, and have the model answer from those passages.
 
-## Key Features
+I built it to learn the moving parts of RAG by wiring them together myself.
 
-### 🤖 AI-Powered Medical Q&A
-- Leverages OpenAI GPT-4o for intelligent medical question answering
-- Context-aware responses based on medical knowledge base
-- Real-time AI response streaming for better user experience
+## How it works
 
-### 🔍 Retrieval-Augmented Generation
-- Semantic document retrieval using vector similarity search
-- Pinecone vector database for efficient medical knowledge storage
-- HuggingFace Transformers for advanced text embeddings
+1. **Ingest**: the medical PDF is parsed and split into chunks of about 500 characters
+2. **Embed**: each chunk is embedded with a sentence-transformers model (`all-MiniLM-L6-v2`, 384 dimensions)
+3. **Store**: the embeddings go into a Pinecone index using cosine similarity
+4. **Retrieve**: a question is embedded the same way and the three closest chunks are fetched
+5. **Answer**: GPT-4o writes the answer from the retrieved chunks, guided by a system prompt
 
-### 💻 Modern User Interface
-- macOS-inspired clean and intuitive design
-- Real-time typing indicators during AI processing
-- Fully responsive design for all device types
-- Vanilla JavaScript for optimal performance
+## Interface
 
-## Technology Stack
+- A single-page chat UI served by Flask
+- Typing indicator while the answer is generated
+- Works on desktop and mobile widths
 
-### Backend Infrastructure
-- **Flask** - Lightweight Python web framework
-- **LangChain** - AI application development framework
-- **OpenAI GPT-4o** - Advanced language model
-- **Pinecone** - Vector database for semantic search
-- **HuggingFace Transformers** - ML model library
+## Stack
 
-### Frontend Technologies
-- **HTML5** - Modern markup structure
-- **CSS3** - Advanced styling and animations
-- **Vanilla JavaScript** - Core application logic
-- **jQuery** - DOM manipulation and AJAX
+- **Backend**: Python, Flask, LangChain
+- **Model**: OpenAI GPT-4o
+- **Retrieval**: Pinecone, HuggingFace sentence-transformers
+- **Frontend**: HTML, CSS, JavaScript
 
-### AI/ML Components
-- **Sentence Transformers** - Text embedding generation
-- **Vector Similarity Search** - Semantic document retrieval
-- **Prompt Engineering** - Optimized AI interactions
+## Limits
 
-## Performance Metrics
-
-- **Document Retrieval**: 100-200ms response time
-- **AI Generation**: 1-3 seconds for comprehensive answers
-- **Total Response Time**: 1.5-4 seconds end-to-end
-- **Accuracy**: High precision through RAG implementation
-
-## Implementation Highlights
-
-### Intelligent Document Retrieval
-The system uses advanced vector similarity search to find the most relevant medical information before generating responses, ensuring accuracy and contextual relevance.
-
-### Streaming AI Responses
-Real-time response streaming provides immediate feedback to users, improving the overall user experience and perceived performance.
-
-### Scalable Architecture
-Built with modern web technologies and cloud-ready infrastructure, the application can scale to handle multiple concurrent users.
-
-## Future Enhancements
-
-- **Voice Input**: Speech-to-text integration for hands-free interaction
-- **Multi-language Support**: Expanding accessibility to global users
-- **User Authentication**: Personalized health tracking and history
-- **Conversation History**: Persistent chat sessions and context
-- **Mobile App**: Native iOS/Android applications
+This is a learning project, not a medical product. It answers only from one reference book, it has no user accounts or conversation history, and nothing it says is medical advice.
 
 ## Links
 
-- [GitHub Repository](https://github.com/deepakdevp/ai-health-assistant-langchain)
-- [Live Demo](#) {/* Add when available */}
-
----
-
-*This project demonstrates the practical application of AI in healthcare, showcasing how RAG can improve the accuracy and reliability of AI-powered medical assistance while maintaining user privacy and data security.*
+- [Source on GitHub](https://github.com/deepakdevp/ai-health-assistant-langchain)

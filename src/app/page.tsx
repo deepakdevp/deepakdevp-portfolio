@@ -1,37 +1,17 @@
-import {
-  Avatar,
-  Badge,
-  Button,
-  Column,
-  Flex,
-  Heading,
-  RevealFx,
-  Row,
-  Schema,
-  Text,
-} from "@once-ui-system/core";
+import { Avatar, Button, Column, Flex, Heading, RevealFx, Text } from "@once-ui-system/core";
 import Image from "next/image";
 import { Posts } from "@/components/blog/Posts";
 import { ContactMe } from "@/components/ContactMe";
+import { JsonLd } from "@/components/JsonLd";
 import { Projects } from "@/components/work/Projects";
-import { about, baseURL, currently, home, person, routes } from "@/resources";
+import { about, currently, home, person, routes } from "@/resources";
+import { personSchema, websiteSchema } from "@/utils/seo";
 
 export default function Home() {
   return (
     <Column maxWidth="xl" gap="xl" horizontal="center" paddingX="xl">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={home.path}
-        title={home.title}
-        description={home.description}
-        image={`/api/og/generate?title=${encodeURIComponent(home.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+      <JsonLd data={websiteSchema()} />
+      <JsonLd data={personSchema()} />
       {/* Hero Section — two-column layout */}
       <Flex
         fillWidth
@@ -43,21 +23,6 @@ export default function Home() {
       >
         {/* Left: text content */}
         <Column flex={2} gap="m" horizontal="start">
-          {home.featured.display && (
-            <RevealFx fillWidth horizontal="start" paddingTop="16" paddingBottom="32">
-              <Badge
-                background="brand-alpha-weak"
-                paddingX="12"
-                paddingY="4"
-                onBackground="neutral-strong"
-                textVariant="label-default-s"
-                arrow={false}
-                href={home.featured.href}
-              >
-                <Row paddingY="2">{home.featured.title}</Row>
-              </Badge>
-            </RevealFx>
-          )}
           <RevealFx translateY="4" fillWidth horizontal="start" paddingBottom="16">
             <Heading wrap="balance" variant="display-strong-l">
               {home.headline}
@@ -79,15 +44,13 @@ export default function Home() {
               arrowIcon
             >
               <Flex gap="8" vertical="center" paddingRight="4">
-                {about.avatar.display && (
-                  <Avatar
-                    marginRight="8"
-                    style={{ marginLeft: "-0.75rem" }}
-                    src={person.avatar}
-                    size="m"
-                  />
-                )}
-                {about.title}
+                <Avatar
+                  marginRight="8"
+                  style={{ marginLeft: "-0.75rem" }}
+                  src={person.avatar}
+                  size="m"
+                />
+                About me
               </Flex>
             </Button>
           </RevealFx>
@@ -104,7 +67,7 @@ export default function Home() {
           <RevealFx translateY="8" delay={0.3} fillWidth>
             <Image
               src={person.avatar}
-              alt={`${person.name} — ${person.role}`}
+              alt={`Illustrated portrait of ${person.name}`}
               width={400}
               height={500}
               style={{
@@ -152,7 +115,7 @@ export default function Home() {
         <Flex fillWidth gap="24" mobileDirection="column">
           <Flex flex={1} paddingX="l" paddingTop="24">
             <Heading as="h2" variant="display-strong-xs" wrap="balance">
-              Latest from the blog
+              Latest writing
             </Heading>
           </Flex>
           <Flex flex={3} paddingX="l">

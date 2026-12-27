@@ -1,26 +1,13 @@
-// import a pre-defined template for config and content options
-export {
-  person,
-  social,
-  newsletter,
-  home,
-  currently,
-  about,
-  blog,
-  work,
-  gallery,
-} from "./content";
+export type { Experience, SkillGroup, SocialLink } from "./content";
+export { about, blog, contact, currently, home, openSource, person, social, work } from "./content";
 
 export {
-  display,
-  mailchimp,
-  routes,
-  protectedRoutes,
   baseURL,
-  fonts,
-  style,
-  schema,
-  sameAs,
-  effects,
   dataStyle,
+  display,
+  effects,
+  fonts,
+  routes,
+  sameAs,
+  style,
 } from "./once-ui.config";

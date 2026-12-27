@@ -2,7 +2,7 @@
 
 A modern, responsive portfolio website showcasing my work as a Full Stack Engineer.
 
-![Portfolio Screenshot](/public/images/og/home.jpg)
+![Portfolio Screenshot](/public/images/og/portfolio-preview.png)
 
 
 # **Getting started**

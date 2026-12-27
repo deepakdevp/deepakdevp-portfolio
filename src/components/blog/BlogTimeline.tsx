@@ -94,40 +94,6 @@ export function BlogTimeline({ posts }: BlogTimelineProps) {
     return date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
   };
 
-  const getPlaceholderImage = (post: BlogPost) => {
-    const title = post.metadata.title.toLowerCase();
-    const summary = post.metadata.summary.toLowerCase();
-    const tag = post.metadata.tag?.toLowerCase() || "";
-
-    if (
-      title.includes("japanese") ||
-      summary.includes("japanese") ||
-      tag.includes("japanese") ||
-      title.includes("jlpt")
-    ) {
-      return "/images/blog/japanese-placeholder.png";
-    }
-
-    if (tag.includes("tech") || title.includes("tech") || summary.includes("tech")) {
-      return "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800";
-    }
-
-    if (
-      tag.includes("code") ||
-      title.includes("code") ||
-      summary.includes("code") ||
-      title.includes("workflow")
-    ) {
-      return "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=800";
-    }
-
-    if (tag.includes("design") || title.includes("design")) {
-      return "https://images.unsplash.com/photo-1581291518137-90d50523d944?auto=format&fit=crop&q=80&w=800";
-    }
-
-    return "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=800";
-  };
-
   return (
     <Flex fillWidth gap="xl" mobileDirection="column">
       {/* Timeline on the left */}
@@ -227,30 +193,31 @@ export function BlogTimeline({ posts }: BlogTimelineProps) {
                     }}
                     className="blog-card-hover"
                   >
-                    {/* Image placeholder */}
-                    <Flex
-                      style={{
-                        width: "200px",
-                        minWidth: "200px",
-                        height: "120px",
-                        borderRadius: "var(--radius-m)",
-                        overflow: "hidden",
-                        position: "relative",
-                      }}
-                      className="blog-card-image"
-                    >
-                      <Media
-                        src={post.metadata.image || getPlaceholderImage(post)}
-                        alt={post.metadata.title}
-                        sizes="200px"
+                    {post.metadata.image && (
+                      <Flex
                         style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                          transition: "transform 0.5s ease",
+                          width: "200px",
+                          minWidth: "200px",
+                          height: "120px",
+                          borderRadius: "var(--radius-m)",
+                          overflow: "hidden",
+                          position: "relative",
                         }}
-                      />
-                    </Flex>
+                        className="blog-card-image"
+                      >
+                        <Media
+                          src={post.metadata.image}
+                          alt=""
+                          sizes="200px"
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                            transition: "transform 0.5s ease",
+                          }}
+                        />
+                      </Flex>
+                    )}
 
                     {/* Content */}
                     <Column flex={1} gap="8" vertical="center">
