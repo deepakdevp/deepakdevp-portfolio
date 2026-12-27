@@ -1,0 +1,80 @@
+.months {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.month {
+  display: grid;
+  gap: 0 32px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.monthLabel {
+  padding-top: 24px;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+@media (min-width: 860px) {
+  .month {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  // The month stays beside its posts while they scroll past.
+  .monthLabel {
+    position: sticky;
+    top: 96px;
+    padding-block: 30px;
+  }
+}
+
+.post {
+  position: relative;
+  display: grid;
+  gap: 4px 24px;
+  padding-block: 24px;
+
+  & + & {
+    border-top: 1px solid var(--rule);
+  }
+
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:hover .postTitle {
+    color: var(--accent);
+  }
+}
+
+@media (min-width: 560px) {
+  .post {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+  }
+
+  .day {
+    padding-top: 0.42rem;
+  }
+}
+
+.postBody {
+  display: grid;
+  gap: 8px;
+  max-width: 44rem;
+}
+
+.postTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  transition: color 0.4s var(--ease);
+}
+
+.summary {
+  font-size: 0.9875rem;
+  line-height: 1.55;
+}

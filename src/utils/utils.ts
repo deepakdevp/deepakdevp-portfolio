@@ -1,5 +1,5 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
 
 type Team = {
@@ -9,7 +9,7 @@ type Team = {
   linkedIn: string;
 };
 
-type Metadata = {
+export type ContentMetadata = {
   title: string;
   publishedAt: string;
   summary: string;
@@ -19,56 +19,80 @@ type Metadata = {
   tags: string[];
   team: Team[];
   link?: string;
+  featured: boolean;
 };
 
-import { notFound } from "next/navigation";
+export type ContentEntry = {
+  slug: string;
+  metadata: ContentMetadata;
+  content: string;
+};
 
-function getMDXFiles(dir: string) {
-  if (!fs.existsSync(dir)) {
-    notFound();
-  }
-
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
+// Some posts open with "# Title", repeating the frontmatter title that the page already
+// prints as its h1. That line is dropped; any other opening heading stays.
+function withoutTitleHeading(content: string, title: string) {
+  const match = content.match(/^\s*#[ \t]+(.+?)[ \t]*\r?\n/);
+  if (!match || match[1].trim().toLowerCase() !== title.trim().toLowerCase()) return content;
+  return content.slice(match[0].length);
 }
 
-function readMDXFile(filePath: string) {
-  if (!fs.existsSync(filePath)) {
-    notFound();
-  }
+function readEntry(filePath: string): ContentEntry {
+  const { data, content } = matter(fs.readFileSync(filePath, "utf-8"));
+  const title: string = data.title || "";
 
-  const rawContent = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(rawContent);
-
-  const metadata: Metadata = {
-    title: data.title || "",
-    publishedAt: data.publishedAt,
-    summary: data.summary || "",
-    image: data.image || "",
-    images: data.images || [],
-    tag: data.tag || "",
-    tags: data.tags || [],
-    team: data.team || [],
-    link: data.link || "",
+  return {
+    slug: path.basename(filePath, path.extname(filePath)),
+    content: withoutTitleHeading(content, title),
+    metadata: {
+      title,
+      publishedAt: String(data.publishedAt || ""),
+      summary: data.summary || "",
+      image: data.image || "",
+      images: data.images || [],
+      tag: data.tag || "",
+      tags: data.tags || [],
+      team: data.team || [],
+      link: data.link || "",
+      featured: Boolean(data.featured),
+    },
   };
-
-  return { metadata, content };
 }
 
-function getMDXData(dir: string) {
-  const mdxFiles = getMDXFiles(dir);
-  return mdxFiles.map((file) => {
-    const { metadata, content } = readMDXFile(path.join(dir, file));
-    const slug = path.basename(file, path.extname(file));
+// Newest first. Dates are ISO strings, so comparing the strings orders them.
+function readDirectory(...segments: string[]): ContentEntry[] {
+  const dir = path.join(process.cwd(), ...segments);
+  if (!fs.existsSync(dir)) return [];
 
-    return {
-      metadata,
-      slug,
-      content,
-    };
-  });
+  return fs
+    .readdirSync(dir)
+    .filter((file) => path.extname(file) === ".mdx")
+    .map((file) => readEntry(path.join(dir, file)))
+    .sort(
+      (a, b) =>
+        b.metadata.publishedAt.localeCompare(a.metadata.publishedAt) ||
+        a.slug.localeCompare(b.slug),
+    );
 }
 
-export function getPosts(customPath = ["", "", "", ""]) {
-  const postsDir = path.join(process.cwd(), ...customPath);
-  return getMDXData(postsDir);
+export function getBlogPosts() {
+  return readDirectory("src", "app", "blog", "posts");
+}
+
+export function getProjects() {
+  return readDirectory("src", "app", "work", "projects");
+}
+
+// The order the site shows projects in: featured case studies, then side projects.
+export function getProjectsInOrder() {
+  const projects = getProjects();
+  return [
+    ...projects.filter((project) => project.metadata.featured),
+    ...projects.filter((project) => !project.metadata.featured),
+  ];
+}
+
+// Rough reading time at 220 words a minute, code included.
+export function readingMinutes(content: string) {
+  const words = content.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
 }

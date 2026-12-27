@@ -2,7 +2,6 @@
 
 export type SocialLink = {
   name: string;
-  icon: string;
   link: string;
 };
 
@@ -40,10 +39,10 @@ const person = {
 };
 
 const social: SocialLink[] = [
-  { name: "GitHub", icon: "github", link: github },
-  { name: "LinkedIn", icon: "linkedin", link: linkedIn },
-  { name: "X", icon: "x", link: "https://x.com/DeepakDev2012" },
-  { name: "Email", icon: "email", link: `mailto:${person.email}` },
+  { name: "GitHub", link: github },
+  { name: "LinkedIn", link: linkedIn },
+  { name: "X", link: "https://x.com/DeepakDev2012" },
+  { name: "Email", link: `mailto:${person.email}` },
 ];
 
 const contact = {
@@ -52,9 +51,8 @@ const contact = {
   description:
     "Email is the quickest way to reach me. I'm glad to talk about LLM tooling, agentic workflows, open source, or working as an engineer in Tokyo.",
   options: [
-    { name: "Email", icon: "email", link: `mailto:${person.email}` },
-    { name: "Book a call", icon: "calendar", link: calendar },
-    { name: "LinkedIn", icon: "linkedin", link: linkedIn },
+    { name: "Book a call", link: calendar },
+    { name: "LinkedIn", link: linkedIn },
   ],
 };
 
@@ -65,6 +63,8 @@ const home = {
   description:
     "Senior Software Engineer at Rakuten in Tokyo. I build agentic AI workflows, RAG systems and LLM-powered tools, and the full-stack products around them.",
   headline: "Building agentic AI workflows and LLM-powered tools.",
+  // The part of the headline set in italics.
+  headlineEmphasis: "agentic AI workflows",
   subline:
     "I'm a senior software engineer at Rakuten in Tokyo, working on Rakuten Ichiba. Before that I spent four years at Medikabazaar building B2B healthcare marketplaces, fintech services and LLM-powered internal tools.",
 };
