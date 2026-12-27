@@ -1,33 +1,20 @@
-import { Column, Meta, Schema } from "@once-ui-system/core";
+import { Column, Heading } from "@once-ui-system/core";
 import { Projects } from "@/components/work/Projects";
-import { about, baseURL, person, work } from "@/resources";
+import { work } from "@/resources";
+import { buildMetadata } from "@/utils/seo";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: work.title,
-    description: work.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(work.title)}`,
-    path: work.path,
-  });
-}
+export const metadata = buildMetadata({
+  title: work.title,
+  description: work.description,
+  path: work.path,
+});
 
 export default function Work() {
   return (
-    <Column maxWidth="xl" paddingX="xl">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={work.path}
-        title={work.title}
-        description={work.description}
-        image={`/api/og/generate?title=${encodeURIComponent(work.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+    <Column maxWidth="xl" paddingX="xl" gap="l">
+      <Heading as="h1" variant="display-strong-s" paddingX="l">
+        {work.heading}
+      </Heading>
       <Projects />
     </Column>
   );

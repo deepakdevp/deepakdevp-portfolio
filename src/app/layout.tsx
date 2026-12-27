@@ -4,28 +4,19 @@ import "@/resources/custom.css";
 
 import classNames from "classnames";
 
-import {
-  Background,
-  Column,
-  Flex,
-  Meta,
-  type opacity,
-  type SpacingToken,
-} from "@once-ui-system/core";
-import { Footer, Header, RouteGuard, Providers, Preloader } from "@/components";
-import { baseURL, effects, fonts, style, dataStyle, home } from "@/resources";
-
+import { Background, Column, Flex, type opacity, type SpacingToken } from "@once-ui-system/core";
 import type { Metadata } from "next";
+import { Footer, Header, Providers } from "@/components";
+import { baseURL, dataStyle, effects, fonts, home, person, style } from "@/resources";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return Meta.generate({
-    title: home.title,
-    description: home.description,
-    baseURL: baseURL,
-    path: home.path,
-    image: home.image,
-  });
-}
+// Site-wide defaults only. Each page sets its own canonical link and share tags, so a
+// route without metadata (the 404 page) does not inherit the home page's.
+export const metadata: Metadata = {
+  metadataBase: new URL(baseURL),
+  title: home.title,
+  description: home.description,
+  openGraph: { siteName: person.name },
+};
 
 export default async function RootLayout({
   children,
@@ -115,7 +106,6 @@ export default async function RootLayout({
           padding="0"
           horizontal="center"
         >
-          <Preloader />
           <Background
             position="fixed"
             mask={{
@@ -161,7 +151,7 @@ export default async function RootLayout({
           <Header />
           <Flex zIndex={0} fillWidth padding="l" horizontal="center" flex={1}>
             <Flex horizontal="center" fillWidth minHeight="0">
-              <RouteGuard>{children}</RouteGuard>
+              {children}
             </Flex>
           </Flex>
           <Footer />

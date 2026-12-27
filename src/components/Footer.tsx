@@ -6,13 +6,7 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <Flex
-      as="footer"
-      fillWidth
-      padding="8"
-      horizontal="center"
-      mobileDirection="column"
-    >
+    <Flex as="footer" fillWidth padding="8" horizontal="center" mobileDirection="column">
       <Flex
         className={styles.mobile}
         maxWidth="m"

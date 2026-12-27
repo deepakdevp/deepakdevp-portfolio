@@ -4,22 +4,22 @@ import { baseURL, person } from "@/resources";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  let url = new URL(request.url);
-  let title = url.searchParams.get("title") || "Portfolio";
+  const url = new URL(request.url);
+  const title = url.searchParams.get("title") || "Portfolio";
 
   async function loadGoogleFont(font: string) {
-    const url = `https://fonts.googleapis.com/css2?family=${font}`
-    const css = await (await fetch(url)).text()
-    const resource = css.match(/src: url\((.+)\) format\('(opentype|truetype)'\)/)
+    const url = `https://fonts.googleapis.com/css2?family=${font}`;
+    const css = await (await fetch(url)).text();
+    const resource = css.match(/src: url\((.+)\) format\('(opentype|truetype)'\)/);
 
     if (resource) {
-      const response = await fetch(resource[1])
-      if (response.status == 200) {
-        return await response.arrayBuffer()
+      const response = await fetch(resource[1]);
+      if (response.status === 200) {
+        return await response.arrayBuffer();
       }
     }
 
-    throw new Error('failed to load font data')
+    throw new Error("failed to load font data");
   }
 
   return new ImageResponse(
@@ -50,7 +50,7 @@ export async function GET(request: Request) {
             letterSpacing: "-0.05em",
             whiteSpace: "wrap",
             textWrap: "balance",
-            overflow: "hidden"
+            overflow: "hidden",
           }}
         >
           {title}
@@ -62,7 +62,9 @@ export async function GET(request: Request) {
             gap: "5rem",
           }}
         >
+          {/* biome-ignore lint/performance/noImgElement: next/og renders plain img elements */}
           <img
+            alt=""
             src={baseURL + person.avatar}
             style={{
               width: "12rem",
@@ -109,7 +111,7 @@ export async function GET(request: Request) {
       fonts: [
         {
           name: "Geist",
-          data: await loadGoogleFont('Geist:wght@400'),
+          data: await loadGoogleFont("Geist:wght@400"),
           style: "normal",
         },
       ],

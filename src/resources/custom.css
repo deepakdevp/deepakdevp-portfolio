@@ -1,17 +1,38 @@
-/* Glassmorphism & Project Card Variables */
-:root {
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: 12px;
-  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-  --glass-shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.16);
-  --gradient-brand: linear-gradient(135deg, var(--brand-solid-strong), var(--accent-solid-strong));
+/* Tables in posts and case studies (GitHub-flavoured markdown). */
+.mdx-table {
+  width: 100%;
+  margin: 8px 0 16px;
+  overflow-x: auto;
+  border: 1px solid var(--neutral-alpha-medium);
+  border-radius: var(--radius-m);
 }
 
-/* Light theme overrides */
-[data-theme="light"] {
-  --glass-bg: rgba(255, 255, 255, 0.6);
-  --glass-border: rgba(0, 0, 0, 0.06);
-  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-  --glass-shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.12);
+.mdx-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.mdx-table th,
+.mdx-table td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--neutral-alpha-weak);
+}
+
+.mdx-table th {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--neutral-on-background-strong);
+  background: var(--neutral-alpha-weak);
+}
+
+.mdx-table td {
+  color: var(--neutral-on-background-medium);
+}
+
+.mdx-table tr:last-child td {
+  border-bottom: 0;
 }

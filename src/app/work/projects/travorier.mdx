@@ -1,7 +1,7 @@
 ---
-title: "Travorier - Crowdsourced Logistics Platform"
+title: "Travorier: Crowdsourced Logistics Platform"
 publishedAt: "2026-02-01"
-summary: "Building a peer-to-peer logistics SaaS that connects travelers with spare luggage capacity to people who need to send packages — solving the expensive courier problem for India ↔ UAE routes."
+summary: "A peer-to-peer logistics app that connects travellers who have spare luggage capacity with people who need to send packages, starting with India ↔ UAE routes."
 tags:
   - React Native
   - Expo
@@ -16,7 +16,6 @@ team:
     role: "Founder & Full Stack Developer"
     avatar: "/images/my_avatar.png"
     linkedIn: "https://www.linkedin.com/in/deepak-dev-panwar-166187135/"
-link: "https://github.com/deepakdevp/travorier"
 ---
 
 ## Overview
@@ -54,7 +53,7 @@ The platform acts purely as a **discovery and verification engine**. It is not a
 
 As the **solo founder and developer**, I am designing and building the entire product from the ground up:
 
-### 📱 Mobile App (React Native / Expo)
+### Mobile App (React Native / Expo)
 - Built cross-platform app with Expo Router for file-based navigation
 - Implemented Google OAuth + phone OTP via Supabase Auth
 - Real-time chat using Supabase Realtime with 24-hour auto-lock after flight
@@ -62,14 +61,14 @@ As the **solo founder and developer**, I am designing and building the entire pr
 - Push notifications via Firebase FCM for flight landing alerts and chat messages
 - Trust score display and verification badge system (ID Verified, PNR Verified)
 
-### ⚙️ Backend (FastAPI / Python)
+### Backend (FastAPI / Python)
 - RESTful API with Supabase PostgreSQL as primary data store
 - Row-level security (RLS) policies for multi-user data isolation
 - Stripe integration for credit pack purchases (5-credit and 10-credit bundles)
 - Manual admin dashboard for ID and PNR verification workflows
 - Webhook handling for async payment events
 
-### 🗄️ Database & Infrastructure
+### Database & Infrastructure
 - Designed full Supabase schema: users, trips, requests, chats, transactions, verifications
 - Realtime subscriptions for chat and trip status updates
 - Supabase Storage for ID documents, boarding passes, and inspection media
@@ -79,20 +78,20 @@ As the **solo founder and developer**, I am designing and building the entire pr
 
 ## Key Features
 
-### 🔐 Trust & Safety System
+### Trust & Safety System
 - Manual ID verification (government ID + selfie) with admin approval
 - PNR verification via boarding pass screenshot upload
 - Physical inspection protocol: traveler must record unsealed package contents
 - QR-based delivery confirmation — no QR = no "delivered" status
 - 24-hour chat auto-lock after flight departure (prevents harassment/spam)
 
-### 💳 Credit-Based Access Model
+### Credit-Based Access Model
 - ₹99 to unlock a traveler's contact details (prevents spam browse-without-intent)
 - ₹49 trip listing fee (ensures only genuine travelers post)
 - Bulk credit packs: 5 credits (10% off) or 10 credits (20% off), 1-year validity
 - Stripe payment integration with test-mode staging environment
 
-### 🏆 Gamified Trust Profiles
+### Gamified Trust Profiles
 - Trust score calculated from completed deliveries and reviews
 - "Frequent Flyer" badge after 5+ deliveries
 - Weighted reviews: PNR-verified trips count 2× in trust score calculation
@@ -148,10 +147,4 @@ As the **solo founder and developer**, I am designing and building the entire pr
 
 ## Status
 
-Currently in active development (Phase 1: Foundation). Building authentication, trip discovery, and core database schema.
-
-**Timeline**: February 2026 – April 2026 (12-week sprint to MVP)
-
----
-
-*Travorier is a bootstrapped solo project — from idea to architecture to code. It reflects my approach to building real products: starting lean, validating with real users, and solving a genuine pain point.*
+In active development. Travorier is a bootstrapped solo project, and the source is private for now.
