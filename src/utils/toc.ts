@@ -1,6 +1,8 @@
 // Heading ids and the "On this page" list. The ids are made twice: here from the markdown
 // source (for the list) and in the rehype plugin in `components/mdx.tsx` (for the headings).
-// Both walk the headings in document order through the same slugger, so they agree.
+// Both walk the top-level headings in document order through the same slugger, so they
+// agree. A heading inside a quote or a list is not read here; the plugin gives those their
+// ids last, so they cannot change a section's id.
 
 export type TocItem = {
   id: string;
@@ -12,7 +14,7 @@ export type TocItem = {
 // "Node.js" is `nodejs`), as the site did before the redesign, so old links to an English
 // heading still land. Letters of every script are kept.
 export function createSlugger() {
-  const seen = new Map<string, number>();
+  const used = new Set<string>();
 
   return (text: string) => {
     const base =
@@ -24,17 +26,34 @@ export function createSlugger() {
         .replace(/-{2,}/g, "-")
         .replace(/^-+|-+$/g, "") || "section";
 
-    const count = seen.get(base) ?? 0;
-    seen.set(base, count + 1);
-    return count === 0 ? base : `${base}-${count + 1}`;
+    // A repeated heading gets "-2", "-3" and so on; a number already taken by another
+    // heading ("Step", "Step", "Step 2") is passed over.
+    let id = base;
+    for (let count = 2; used.has(id); count += 1) id = `${base}-${count}`;
+    used.add(id);
+    return id;
   };
 }
 
-// Markdown heading text as a reader sees it: links keep their label, markers go.
+// `_word_` and `__word__`: underscores that open and close emphasis. Those inside a word
+// (`snake_case`) are text.
+const underscoreEmphasis = /(^|[^\p{L}\p{N}_])(_{1,3})(?=\S)(.+?)(?<=\S)\2(?=[^\p{L}\p{N}_]|$)/gu;
+
+// Markdown heading text as a reader sees it: links keep their label, a picture adds
+// nothing, emphasis markers go, and code keeps its text as written.
 function plainText(markdown: string) {
+  const code: string[] = [];
+
   return markdown
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/[*`~]/g, "")
+    .replace(/(`+)(.+?)\1(?!`)/g, (_span, _ticks, text: string) => {
+      code.push(text);
+      return `\uE000${code.length - 1}\uE000`;
+    })
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*~]/g, "")
+    .replace(underscoreEmphasis, "$1$3")
+    .replace(/\uE000(\d+)\uE000/g, (_mark, index: string) => code[Number(index)])
     .trim();
 }
 

@@ -39,15 +39,23 @@ function withoutTitleHeading(content: string, title: string) {
 // Dates are kept as "YYYY-MM-DD" strings. YAML turns an unquoted date into a `Date`, so
 // that is put back into a string. Anything else stops the build and names the file.
 function isoDate(value: unknown, filePath: string) {
-  const text = value instanceof Date ? value.toISOString() : String(value ?? "").trim();
-  const date = text.slice(0, 10);
+  const text =
+    value instanceof Date ? value.toISOString().slice(0, 10) : String(value ?? "").trim();
+  const [, year, month, day] = text.match(/^(\d{4})-(\d{2})-(\d{2})$/) ?? [];
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+  // The calendar is asked only whether the day exists (no month 13, no 30 February). The
+  // string itself is what the site keeps and prints.
+  const exists =
+    year !== undefined &&
+    new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).toISOString().slice(0, 10) ===
+      text;
+
+  if (!exists) {
     throw new Error(
       `${path.basename(filePath)}: publishedAt must be a date such as 2026-03-08, found "${text}"`,
     );
   }
-  return date;
+  return text;
 }
 
 function readEntry(filePath: string): ContentEntry {

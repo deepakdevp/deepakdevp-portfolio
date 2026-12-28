@@ -46,15 +46,26 @@ function textOf(node: HastNode): string {
 function rehypeHeadings() {
   return (tree: HastNode) => {
     const slug = createSlugger();
+    const isHeading = (node: HastNode) =>
+      node.type === "element" && /^h[1-4]$/.test(node.tagName ?? "");
 
-    const visit = (node: HastNode) => {
-      if (node.type === "element" && node.tagName && /^h[1-4]$/.test(node.tagName)) {
-        node.properties = { ...node.properties, id: slug(textOf(node)) };
-        if (node.tagName === "h1") node.tagName = "h2";
-      }
-      node.children?.forEach(visit);
+    const mark = (node: HastNode) => {
+      // A heading that arrives with an id keeps it: the footnotes heading that remark-gfm
+      // adds is referenced by its own.
+      if (!node.properties?.id) node.properties = { ...node.properties, id: slug(textOf(node)) };
+      if (node.tagName === "h1") node.tagName = "h2";
     };
 
+    // Top-level headings first, in document order: those are the ones `extractToc` reads
+    // from the source. Headings inside a quote or a list follow, so they cannot take an id
+    // that the contents list expects a section to have.
+    const sections = (tree.children ?? []).filter(isHeading);
+    sections.forEach(mark);
+
+    const visit = (node: HastNode) => {
+      if (isHeading(node) && !sections.includes(node)) mark(node);
+      node.children?.forEach(visit);
+    };
     visit(tree);
   };
 }
