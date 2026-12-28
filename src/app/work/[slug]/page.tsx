@@ -1,99 +1,160 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPosts } from "@/utils/utils";
-import { Meta, Schema, AvatarGroup, Button, Column, Flex, Heading, Media, Text } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
-import { formatDate } from "@/utils/formatDate";
-import { ScrollToHash, CustomMDX } from "@/components";
-import { Metadata } from "next";
+import styles from "@/components/article.module.scss";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/Icons";
+import { JsonLd } from "@/components/JsonLd";
+import { CustomMDX } from "@/components/mdx";
+import { ProjectCover, shortTitle } from "@/components/ProjectCover";
+import { TableOfContents } from "@/components/TableOfContents";
+import { work } from "@/resources";
+import { articleSchema, buildMetadata } from "@/utils/seo";
+import { extractToc } from "@/utils/toc";
+import { getProjectsInOrder } from "@/utils/utils";
 
-export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const posts = getPosts(["src", "app", "work", "projects"]);
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+type PageProps = { params: Promise<{ slug: string }> };
+
+// Every case study is built ahead of time; any other slug is a 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getProjectsInOrder().map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string | string[] }>;
-}): Promise<Metadata> {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug) ? routeParams.slug.join('/') : routeParams.slug || '';
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectsInOrder().find((entry) => entry.slug === slug);
+  if (!project) return {};
 
-  const posts = getPosts(["src", "app", "work", "projects"])
-  let post = posts.find((post) => post.slug === slugPath);
-
-  if (!post) return {};
-
-  return Meta.generate({
-    title: post.metadata.title,
-    description: post.metadata.summary,
-    baseURL: baseURL,
-    image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
-    path: `${work.path}/${post.slug}`,
+  return buildMetadata({
+    title: project.metadata.title,
+    description: project.metadata.summary,
+    image: project.metadata.image || project.metadata.images[0],
+    path: `${work.path}/${project.slug}`,
+    type: "article",
+    publishedTime: project.metadata.publishedAt,
   });
 }
 
-export default async function Project({
-  params
-}: { params: Promise<{ slug: string | string[] }> }) {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug) ? routeParams.slug.join('/') : routeParams.slug || '';
-
-  let post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
-
-  if (!post) {
-    notFound();
+function linkLabel(link: string) {
+  try {
+    return new URL(link).hostname.endsWith("github.com") ? "Source on GitHub" : "Visit site";
+  } catch {
+    return "Visit site";
   }
+}
 
-  const avatars =
-    post.metadata.team?.map((person) => ({
-      src: person.avatar,
-    })) || [];
+export default async function Project({ params }: PageProps) {
+  const { slug } = await params;
+  const projects = getProjectsInOrder();
+  const index = projects.findIndex((entry) => entry.slug === slug);
+  if (index === -1) notFound();
+
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
+  const { title, summary, publishedAt, tags, team, link, image, images } = project.metadata;
 
   return (
-    <Column as="section" maxWidth="m" horizontal="center" gap="l">
-      <Schema
-        as="blogPosting"
-        baseURL={baseURL}
-        path={`${work.path}/${post.slug}`}
-        title={post.metadata.title}
-        description={post.metadata.summary}
-        datePublished={post.metadata.publishedAt}
-        dateModified={post.metadata.publishedAt}
-        image={post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
+    <article className="container">
+      <JsonLd
+        data={articleSchema({
+          title,
+          description: summary,
+          path: `${work.path}/${project.slug}`,
+          publishedAt,
+          image: image || images[0],
+        })}
       />
-      <Column maxWidth="xs" gap="16">
-        <Button data-border="rounded" href="/work" variant="tertiary" weight="default" size="s" prefixIcon="chevronLeft">
-          Projects
-        </Button>
-        <Heading variant="display-strong-s">{post.metadata.title}</Heading>
-      </Column>
-      {post.metadata.images.length > 0 && (
-        <Media
-          priority
-          aspectRatio="16 / 9"
-          radius="m"
-          alt="image"
-          src={post.metadata.images[0]}
-        />
+
+      <header className={styles.head}>
+        <Link className={`text-link rise ${styles.back}`} href={work.path}>
+          <ArrowLeft />
+          All work
+        </Link>
+        <p
+          className={`mono rise ${styles.meta}`}
+          style={{ "--rise-delay": "40ms" } as React.CSSProperties}
+        >
+          <span>{publishedAt.slice(0, 4)}</span>
+          {team[0] && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span>{team[0].role}</span>
+            </>
+          )}
+        </p>
+        <h1
+          className={`rise ${styles.title}`}
+          style={{ "--rise-delay": "80ms" } as React.CSSProperties}
+        >
+          {title}
+        </h1>
+        <p className="lede rise" style={{ "--rise-delay": "140ms" } as React.CSSProperties}>
+          {summary}
+        </p>
+        <ul
+          className="tags rise"
+          style={{ "--rise-delay": "180ms" } as React.CSSProperties}
+          aria-label="Stack"
+        >
+          {tags.map((tag) => (
+            <li key={tag} className="tag">
+              {tag}
+            </li>
+          ))}
+        </ul>
+        {link && (
+          <a
+            className={`button rise ${styles.actions}`}
+            style={{ "--rise-delay": "220ms" } as React.CSSProperties}
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {linkLabel(link)}
+            <span className="button-icon">
+              <ArrowUpRight />
+            </span>
+          </a>
+        )}
+      </header>
+
+      {/* Projects without a screenshot skip the cover: a drawn one would only repeat the title. */}
+      {images.length > 0 && (
+        <div
+          className={`rise ${styles.cover}`}
+          style={{ "--rise-delay": "240ms" } as React.CSSProperties}
+        >
+          <ProjectCover
+            project={project}
+            index={String(index + 1).padStart(2, "0")}
+            sizes="(max-width: 1200px) 100vw, 1120px"
+            priority
+          />
+        </div>
       )}
-      <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
-        <Flex gap="12" marginBottom="24" vertical="center">
-          {post.metadata.team && <AvatarGroup reverse avatars={avatars} size="m" />}
-          <Text variant="body-default-s" onBackground="neutral-weak">
-            {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-          </Text>
-        </Flex>
-        <CustomMDX source={post.content} />
-      </Column>
-      <ScrollToHash />
-    </Column>
+
+      <div className={styles.body}>
+        <div className="prose">
+          <CustomMDX source={project.content} />
+        </div>
+        <TableOfContents items={extractToc(project.content)} />
+      </div>
+
+      {next && next.slug !== project.slug && (
+        <nav className={styles.pager} aria-label="More work">
+          <Link
+            className={`${styles.pagerLink} ${styles.pagerNext} ${styles.pagerOnly}`}
+            href={`${work.path}/${next.slug}`}
+          >
+            <span className={`mono ${styles.pagerLabel}`}>
+              Next project
+              <ArrowRight />
+            </span>
+            <span className={styles.pagerTitle}>{shortTitle(next.metadata.title)}</span>
+          </Link>
+        </nav>
+      )}
+    </article>
   );
 }

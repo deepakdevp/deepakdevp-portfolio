@@ -1,91 +1,84 @@
-# **Deepak Dev Portfolio**
+# deepakdevp.dev
 
-A modern, responsive portfolio website showcasing my work as a Full Stack Engineer.
+Source of [deepakdevp.dev](https://www.deepakdevp.dev), the personal site of Deepak Dev Panwar:
+selected work, writing, an about page and a résumé that prints to PDF.
 
-![Portfolio Screenshot](/public/images/og/home.jpg)
+![The home page](docs/preview.jpg)
 
+## Stack
 
-# **Getting started**
+- Next.js 16 (App Router), React 19 and TypeScript
+- SCSS modules and CSS custom properties, with no UI library
+- Posts and case studies in MDX (`next-mdx-remote`, `remark-gfm`), with code highlighted at
+  build time by Shiki
+- Biome for linting and formatting; husky, lint-staged and commitlint on every commit
+- Every page is static. Vercel deploys `main` to production.
 
-This portfolio is built with [Next.js](https://nextjs.org) and modern React patterns. It requires Node.js v18.17+.
+## Run it
 
-**1. Clone the repository**
-```
-git clone https://github.com/deepakdevp/deepakdevp-portfolio.git
-```
+You need Node 20.9 or newer and pnpm. No environment variables are required.
 
-**2. Install dependencies**
-```
+```bash
 pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-**3. Run dev server**
-```
-pnpm dev
-```
+The checks that run before a merge:
 
-**4. Edit config**
-```
-src/app/resources/config
-```
-
-**5. Edit content**
-```
-src/app/resources/content
+```bash
+pnpm typecheck
+pnpm lint
+pnpm format:check
+pnpm build
 ```
 
-**6. Create blog posts / projects**
+## Where things are
+
+| What                                   | Where                                             |
+| -------------------------------------- | ------------------------------------------------- |
+| All site copy                          | `src/resources/content.ts`                        |
+| Production origin and navigation       | `src/resources/site.ts`                           |
+| Fonts                                  | `src/resources/fonts.ts`                          |
+| Colours, spacing and shared classes    | `src/styles/globals.scss`                         |
+| Article styles                         | `src/styles/prose.scss`                           |
+| Posts                                  | `src/app/blog/posts/*.mdx`                        |
+| Projects and case studies              | `src/app/work/projects/*.mdx`                     |
+| Images used by posts and projects      | `public/images/`                                  |
+| Share images, drawn at build time      | `src/utils/share.ts`, `src/app/og/[...path]/`     |
+| Metadata and structured data           | `src/utils/seo.ts`                                |
+
+## Add a post or a project
+
+Add an `.mdx` file to `src/app/blog/posts/` or `src/app/work/projects/`. The file name becomes
+the address. It appears in the lists, the sitemap and gets its own share image at the next build.
+
+```mdx
+---
+title: "The title"
+publishedAt: "2026-03-08"
+summary: "One or two sentences for the list and the share preview."
+tag: "RAG & Retrieval"
+---
 ```
-Add a new .mdx file to src/app/blog/posts or src/app/work/projects
-```
 
-# **Documentation**
+Projects take `images`, `tags`, `team`, `link` and `featured` instead of `tag`; a featured
+project is shown as a case study. [CLAUDE.md](./CLAUDE.md) has the details and the rules the
+code follows, and [CONTRIBUTING.md](./CONTRIBUTING.md) covers commits and pull requests.
 
-Full documentation is available in [CLAUDE.md](./CLAUDE.md)
+## Credits and licence
 
-# **Features**
+The site started from Once UI's
+[Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) template, which is under
+CC BY-NC 4.0 (see [LICENSE](./LICENSE)). Its components and styles have since been replaced with
+the site's own.
 
-## **Modern Stack**
-- Built with Next.js 15, React 19, and TypeScript
-- Responsive design with modern CSS techniques
+The typefaces are Instrument Serif, Geist and Geist Mono, all under the SIL Open Font License.
+The licence texts sit beside the font files in `src/assets/fonts/`.
 
-## **SEO**
-- Automatic open-graph and X image generation with next/og
-- Automatic schema and metadata generation based on the content file
+The writing, the case studies and the images are Deepak's own.
 
-## **Design**
-- Responsive layout optimized for all screen sizes
-- Timeless design without heavy animations and motion
-- Clean, professional design focused on showcasing work
+## Contact
 
-## **Content**
-- Render sections conditionally based on the content file
-- Enable or disable pages for blog, work, gallery and about / CV
-- Generate and display social links automatically
-- Set up password protection for URLs
-
-## **Performance**
-- Optimized for speed and SEO
-- Static site generation for fast loading
-
-# **Author**
-
-Deepak Dev Panwar - Full Stack Engineer
-
-- [LinkedIn](https://www.linkedin.com/in/deepak-dev-166187135/)
+- [LinkedIn](https://www.linkedin.com/in/deepak-dev-panwar-166187135/)
 - [GitHub](https://github.com/deepakdevp)
-- [Email](mailto:deepakdevp@gmail.com)
-
-# **Contact**
-
-Feel free to reach out if you'd like to collaborate or have any questions about my work!
-
-- Schedule a call: [cal.com/deepakdevp](https://cal.com/deepakdevp)
-- Email: [deepakdevp@gmail.com](mailto:deepakdevp@gmail.com)
-
-# **License**
-
-This is a personal portfolio project. All rights reserved for personal content and projects.
-
-The underlying framework components may have their own licenses - please check individual dependencies.
-
+- [deepakdevp@gmail.com](mailto:deepakdevp@gmail.com)

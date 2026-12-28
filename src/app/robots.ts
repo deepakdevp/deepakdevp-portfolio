@@ -1,12 +1,10 @@
+import type { MetadataRoute } from "next";
 import { baseURL } from "@/resources";
 
-export default function robots() {
+export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-      },
-    ],
+    // Nothing is disallowed: the share images under /og have to stay crawlable.
+    rules: [{ userAgent: "*", allow: "/" }],
     sitemap: `${baseURL}/sitemap.xml`,
   };
 }

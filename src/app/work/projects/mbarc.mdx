@@ -1,132 +1,91 @@
 ---
-title: "MBARC - Medical Equipment Lifecycle Platform"
+title: "MBARC: Medical Equipment Lifecycle Platform"
 publishedAt: "2024-06-01"
-summary: "Built a comprehensive B2B marketplace for medical equipment services, asset management, and refurbished equipment trading. Handles 10K+ customers across India with mobile apps and real-time service tracking."
+featured: true
+summary: "A B2B marketplace for medical equipment servicing, asset management and refurbished devices, built at Medikabazaar. I led a team of four building the web suite and two offline-first mobile apps."
 images:
   - "/images/projects/mbarc/cover.jpg"
 tags:
   - React
-  - Next.js
-  - Node.js
+  - Django
+  - Ionic
   - PostgreSQL
   - AWS
-  - Mobile Apps
 team:
   - name: "Deepak Dev Panwar"
-    role: "Full Stack Developer"
-    avatar: "/images/avatar.jpg"
-    linkedIn: "https://linkedin.com/in/deepak-dev-166187135"
+    role: "Team lead, full stack"
+    avatar: "/images/my_avatar.png"
+    linkedIn: "https://www.linkedin.com/in/deepak-dev-panwar-166187135/"
 link: "https://www.medikabazaar.com/mbarc"
 ---
 
 ## Overview
 
-**MBARC (MB Asset Management, Recycle & Care)** is an on-demand B2B marketplace for medical equipment services built at Medikabazaar. The platform connects healthcare facilities with 500+ certified service engineers for equipment maintenance, repairs, and lifecycle management.
+MBARC (MB Asset Management, Recycle & Care) is Medikabazaar's on-demand marketplace for medical equipment services. Hospitals and clinics use it to book maintenance and repairs with certified service engineers, track equipment through its working life, and buy or sell refurbished devices.
 
-As a **Full Stack Developer**, I architected and built core modules of this platform including the service booking system, engineer assignment workflows, asset tracking, and mobile applications.
+I led a team of four engineers on it. We built a React and Django web suite and two Ionic mobile apps. The apps are offline-first, because service engineers often work in parts of a hospital with no signal, and they reached 90% adoption in the field.
 
-## My Contributions
+## What I built
 
-### 🏗️ Platform Architecture
-- Designed the multi-tenant architecture supporting hospitals, clinics, and service engineers
-- Built RESTful APIs handling 1000+ daily service requests
-- Implemented real-time status tracking using WebSockets
-- Set up CI/CD pipelines with Jenkins and Docker for automated deployments
+### Service booking
 
-### 📱 Mobile Applications
-- Led development of React Native mobile apps for both iOS and Android
-- Built offline-first architecture for engineers working in low-connectivity areas
-- Implemented push notifications for service updates and assignments
-- Integrated camera functionality for equipment documentation and reports
+- A service request workflow with multi-stage approvals
+- Engineer assignment based on location, skills and availability
+- Status tracking for service visits
+- Invoice generation and payment integration
 
-### 💼 Asset Management Module
-- Created comprehensive asset lifecycle tracking system
-- Built QR code scanning for quick equipment identification
-- Implemented maintenance scheduling with automated reminders
-- Developed reporting dashboards for hospital administrators
+### Mobile apps
 
-### 🔧 Service Booking System
-- Built dynamic service request workflow with multi-stage approvals
-- Implemented intelligent engineer assignment based on location, skills, and availability
-- Created real-time tracking for service visits with ETA updates
-- Built invoice generation and payment integration
+- Two Ionic apps for field use
+- Offline-first: actions queue on the device and sync when the connection returns
+- Push notifications for assignments and service updates
+- Camera capture for equipment documentation and service reports
 
-## Key Features
+### Asset management
 
-### Asset Management
-- Complete lifecycle tracking from procurement to disposal
-- Automated maintenance schedules and compliance tracking
-- Real-time asset health monitoring and alerts
-- Comprehensive audit trails for regulatory compliance
+- Lifecycle tracking for each asset, from procurement to disposal
+- QR code scanning to identify equipment quickly
+- Maintenance scheduling with automated reminders
+- Reporting dashboards for hospital administrators
 
-### Service Marketplace
-- On-demand booking for 6 service categories: Adhoc, Preventive, Breakdown, Installation, Calibration, and Training
-- Support for 50+ equipment types including CT Scans, C-ARM, ECG, Defibrillators
-- AMC/CMC (Annual/Comprehensive Maintenance Contracts) management
-- Service history and equipment documentation
+## What the platform covers
 
-### Recycle & Refurbish
-- Marketplace for buying/selling refurbished medical equipment
-- Quality certification and grading system
-- Secure transaction handling with escrow
-- Logistics integration for equipment transport
+- Six service types: ad hoc, preventive, breakdown, installation, calibration and training
+- 50+ equipment types, including CT scanners, C-arms, ECG machines and defibrillators
+- Annual and comprehensive maintenance contracts (AMC and CMC)
+- A marketplace for refurbished equipment, with quality grading
 
-## Technology Stack
-
-### Frontend
-- **React.js** - Web application UI
-- **Next.js** - Server-side rendering and API routes
-- **React Native** - Cross-platform mobile apps
-- **TypeScript** - Type-safe development
-- **Redux** - State management
-
-### Backend
-- **Node.js** - API server
-- **Express.js** - Web framework
-- **PostgreSQL** - Primary database
-- **Redis** - Caching and session management
-- **Elasticsearch** - Service and equipment search
-
-### Infrastructure
-- **AWS** - Cloud hosting (EC2, S3, RDS, Lambda)
-- **Docker** - Containerization
-- **Jenkins** - CI/CD automation
-- **Nginx** - Load balancing and reverse proxy
-
-## Impact & Metrics
+## Numbers
 
 | Metric | Value |
 |--------|-------|
-| Customers Served | 10,000+ |
-| Certified Engineers | 500+ |
-| Equipment Types | 50+ |
-| Pre-Owned Devices | 5,000+ |
-| Daily Service Requests | 1,000+ |
-| Mobile App Downloads | 25,000+ |
+| Customers served | 10,000+ |
+| Certified service engineers | 500+ |
+| Equipment types | 50+ |
+| Pre-owned devices listed | 5,000+ |
+| Field adoption of the mobile apps | 90% |
 
-## Challenges Solved
+## The hard parts
 
-### 1. Complex Booking Workflows
-Medical equipment servicing involves multiple approval stages, documentation requirements, and compliance checks. I designed a flexible workflow engine that adapts to different service types and hospital policies.
+### Booking workflows
 
-### 2. Offline-First Mobile Experience
-Service engineers often work in areas with poor connectivity. Implemented local-first architecture with intelligent sync that queues actions offline and reconciles when connection is restored.
+Servicing medical equipment involves several approval stages, documentation and compliance checks, and they differ by service type and by hospital. The workflow had to be configurable instead of hard-coded.
 
-### 3. Real-Time Engineer Assignment
-Built an intelligent assignment system considering engineer skills, location, current workload, and customer preferences to optimize service delivery times.
+### Working offline
 
-### 4. Multi-Tenant Data Isolation
-Hospitals require strict data isolation for compliance. Implemented row-level security in PostgreSQL with organization-based access controls.
+Engineers lose connectivity mid-visit. The apps keep working locally, queue what the engineer does, and reconcile with the server once they are back online.
 
-## Screenshots
+### Keeping hospital data separate
 
-*Screenshots of the platform dashboard, mobile app, and service tracking interfaces coming soon.*
+Each hospital needs its data isolated from every other customer, so access is scoped by organisation throughout.
+
+## Stack
+
+- **Web**: React, TypeScript, Django
+- **Mobile**: Ionic
+- **Data**: PostgreSQL, Redis
+- **Infrastructure**: AWS, Docker, Jenkins, New Relic
 
 ## Links
 
-- [Live Platform](https://www.medikabazaar.com/mbarc)
-- [Android App](https://play.google.com/store/apps/details?id=com.medikabazaar.app)
-
----
-
-*MBARC represents my work on enterprise-scale healthcare technology at Medikabazaar, showcasing full-stack development from mobile apps to cloud infrastructure.*
+- [MBARC on Medikabazaar](https://www.medikabazaar.com/mbarc)
