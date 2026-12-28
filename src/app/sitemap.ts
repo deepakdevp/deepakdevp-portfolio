@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { about, baseURL, blog, home, work } from "@/resources";
+import { about, baseURL, blog, home, resume, work } from "@/resources";
 import { getBlogPosts, getProjects } from "@/utils/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: work.path, lastModified: newestProject },
     { path: blog.path, lastModified: newestPost },
     { path: about.path, lastModified: undefined },
+    { path: resume.path, lastModified: undefined },
   ].map(({ path, lastModified }) => ({
     url: `${baseURL}${path === "/" ? "" : path}`,
     lastModified,

@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Contact } from "@/components/Contact";
-import { ArrowUpRight } from "@/components/Icons";
+import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { TokyoClock } from "@/components/TokyoClock";
-import { about, person, social } from "@/resources";
+import { about, person, resume, social } from "@/resources";
 import { groupByCompany } from "@/utils/experience";
 import { buildMetadata, personSchema } from "@/utils/seo";
 import styles from "./about.module.scss";
@@ -53,6 +54,12 @@ export default function About() {
             </div>
           </dl>
           <ul className={styles.links}>
+            <li>
+              <Link className="text-link" href={resume.path}>
+                {resume.label}
+                <ArrowRight />
+              </Link>
+            </li>
             {links.map((item) => (
               <li key={item.name}>
                 <a

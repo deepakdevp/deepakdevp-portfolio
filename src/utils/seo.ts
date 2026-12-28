@@ -10,8 +10,10 @@ type PageMeta = {
   publishedTime?: string;
 };
 
-export function ogImage(title: string) {
-  return `/api/og/generate?title=${encodeURIComponent(title)}`;
+// The share image of a page. They are drawn at build time by the route in `app/og`, one
+// per page, under the page's own path; the home page is stored as "home".
+export function ogImage(path: string) {
+  return `/og${path === "/" ? "/home" : path}`;
 }
 
 export function absoluteUrl(path: string) {
@@ -28,7 +30,9 @@ export function buildMetadata({
   type = "website",
   publishedTime,
 }: PageMeta): Metadata {
-  const shareImage = image || ogImage(title);
+  const shareImage = image || ogImage(path);
+  // The drawn cards have a known size; a page's own picture does not.
+  const drawn = image ? {} : { width: 1200, height: 630, type: "image/png" };
 
   return {
     title,
@@ -40,7 +44,7 @@ export function buildMetadata({
       url: path,
       siteName: person.name,
       locale: "en_US",
-      images: [{ url: shareImage, alt: title }],
+      images: [{ url: shareImage, alt: title, ...drawn }],
       ...(type === "article"
         ? { type: "article", publishedTime, authors: [absoluteUrl(about.path)] }
         : { type: "website" }),
@@ -102,7 +106,7 @@ export function articleSchema({
     description,
     url: absoluteUrl(path),
     mainEntityOfPage: absoluteUrl(path),
-    image: absoluteUrl(image || ogImage(title)),
+    image: absoluteUrl(image || ogImage(path)),
     ...(publishedAt ? { datePublished: publishedAt, dateModified: publishedAt } : {}),
     author: { "@type": "Person", "@id": `${baseURL}/#person`, name: person.name, url: baseURL },
   };

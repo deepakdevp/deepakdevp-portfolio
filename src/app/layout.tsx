@@ -5,7 +5,7 @@ import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RevealObserver } from "@/components/Reveal";
-import { baseURL, home, person } from "@/resources";
+import { baseURL, home, navigation, person } from "@/resources";
 import { mono, sans, serif } from "@/resources/fonts";
 import { themeColors } from "@/resources/theme";
 
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <div className="grain" aria-hidden="true" />
-        <Header />
+        <Header name={person.name} items={navigation} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>

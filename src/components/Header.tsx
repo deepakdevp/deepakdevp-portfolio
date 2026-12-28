@@ -2,11 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navigation, person } from "@/resources";
 import styles from "./Header.module.scss";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function Header() {
+type HeaderProps = {
+  name: string;
+  items: { href: string; label: string }[];
+};
+
+// A client component, because it marks the current page. Its text comes in as props: importing
+// the content file here would send all of the site's copy to the browser.
+export function Header({ name, items }: HeaderProps) {
   const pathname = usePathname() ?? "/";
 
   return (
@@ -15,7 +21,7 @@ export function Header() {
         <Link
           href="/"
           className={styles.home}
-          aria-label={`${person.name}, home`}
+          aria-label={`${name}, home`}
           aria-current={pathname === "/" ? "page" : undefined}
         >
           <span className="seal" aria-hidden="true">
@@ -23,7 +29,7 @@ export function Header() {
           </span>
         </Link>
         <ul className={styles.links}>
-          {navigation.map((item) => {
+          {items.map((item) => {
             const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <li key={item.href}>

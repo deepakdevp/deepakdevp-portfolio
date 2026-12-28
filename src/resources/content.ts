@@ -253,6 +253,8 @@ const about = {
   title: `About – ${person.name}`,
   description:
     "Senior Software Engineer at Rakuten in Tokyo with 6+ years of experience: full-stack products, RAG systems, agentic workflows and MCP servers.",
+  // The line on this page's share image.
+  shareTitle: "Full-stack products, RAG systems, agentic workflows and MCP servers.",
   calendar: {
     display: true,
     link: calendar,
@@ -309,6 +311,7 @@ const blog = {
   heading: "Writing",
   description:
     "Notes on RAG, agentic workflows and LLM tooling, plus a study log from learning Japanese.",
+  shareTitle: "Notes on RAG, agentic workflows and LLM tooling.",
 };
 
 const work = {
@@ -318,6 +321,19 @@ const work = {
   heading: "Work",
   description:
     "Selected projects: B2B healthcare platforms built at Medikabazaar, and side projects in RAG and agentic tooling.",
+  shareTitle: "B2B healthcare platforms, and side projects in RAG and agentic tooling.",
 };
 
-export { person, social, contact, home, currently, openSource, about, blog, work };
+// The résumé page is built from the same facts as the About page, so the two cannot drift.
+const resume = {
+  path: "/resume",
+  label: "Résumé",
+  title: `Résumé – ${person.name}`,
+  description:
+    "Résumé of Deepak Dev Panwar, Senior Software Engineer at Rakuten in Tokyo: experience, open source, education, certifications and skills.",
+  shareTitle: "Experience, open source, education and skills.",
+  summary:
+    "Senior software engineer with 6+ years of experience shipping production software across the stack. Since 2024 much of that work has involved LLMs: RAG systems, agentic workflows, MCP servers, and the standards that help teams use them well. Now at Rakuten in Tokyo, working on Rakuten Ichiba.",
+};
+
+export { person, social, contact, home, currently, openSource, about, blog, work, resume };

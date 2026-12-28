@@ -72,3 +72,11 @@ export function ContrastIcon(props: SVGProps<SVGSVGElement>) {
     </Icon>
   );
 }
+
+export function PrintIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <path d="M4.5 6V2.75h7V6M4.5 11.5H3.25a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h9.5a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1H11.5M4.5 9.5h7v3.75h-7z" />
+    </Icon>
+  );
+}
