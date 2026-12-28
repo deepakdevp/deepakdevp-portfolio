@@ -3,7 +3,7 @@ import { baseURL } from "@/resources";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    // /api/og serves the share images, so it has to stay crawlable.
+    // Nothing is disallowed: the share images under /og have to stay crawlable.
     rules: [{ userAgent: "*", allow: "/" }],
     sitemap: `${baseURL}/sitemap.xml`,
   };

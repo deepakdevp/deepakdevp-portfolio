@@ -516,14 +516,50 @@ html[data-js] [data-reveal][data-revealed] {
   }
 }
 
+// On paper every page is the light theme on white, at a size meant for reading in print.
+@page {
+  margin: 12mm 15mm;
+}
+
 @media print {
-  .grain {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme]) {
+    @include light-tokens;
+
+    --bg: #fff;
+    --surface: #fff;
+    --surface-sunk: #f3f1ea;
+    font-size: 9.5pt;
+  }
+
+  .grain,
+  .skip-link {
     display: none;
+  }
+
+  main {
+    padding-top: 0;
+  }
+
+  // The paper has its own margins.
+  .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .rise {
+    animation: none;
   }
 
   html[data-js] [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+
+  .mono {
+    font-size: 8pt;
+    color: #4a463f;
   }
 }
 

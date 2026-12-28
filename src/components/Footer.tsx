@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navigation, person, social } from "@/resources";
+import { navigation, person, resume, social } from "@/resources";
 import styles from "./Footer.module.scss";
 import { ArrowUpRight } from "./Icons";
 import { TokyoClock } from "./TokyoClock";
@@ -29,7 +29,7 @@ export function Footer() {
                 Home
               </Link>
             </li>
-            {navigation.map((item) => (
+            {[...navigation, { href: resume.path, label: resume.label }].map((item) => (
               <li key={item.href}>
                 <Link className={styles.link} href={item.href}>
                   {item.label}
