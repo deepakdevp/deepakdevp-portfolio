@@ -18,10 +18,11 @@ export function Header({ name, items }: HeaderProps) {
   return (
     <header className={styles.header}>
       <nav className={styles.pill} aria-label="Main">
+        {/* The name starts with the letters on the seal, so voice control can "click DP". */}
         <Link
           href="/"
           className={styles.home}
-          aria-label={`${name}, home`}
+          aria-label={`DP, ${name}, home`}
           aria-current={pathname === "/" ? "page" : undefined}
         >
           <span className="seal" aria-hidden="true">

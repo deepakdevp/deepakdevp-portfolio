@@ -518,7 +518,7 @@ html[data-js] [data-reveal][data-revealed] {
 
 // On paper every page is the light theme on white, at a size meant for reading in print.
 @page {
-  margin: 14mm 15mm;
+  margin: 12mm 15mm;
 }
 
 @media print {
@@ -540,6 +540,12 @@ html[data-js] [data-reveal][data-revealed] {
 
   main {
     padding-top: 0;
+  }
+
+  // The paper has its own margins.
+  .container {
+    max-width: none;
+    padding-inline: 0;
   }
 
   .rise {

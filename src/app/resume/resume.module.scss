@@ -51,6 +51,14 @@
   min-height: 44px;
 }
 
+// The repository link is 44px tall for a finger, without making its line taller.
+.repo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -11px;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -114,6 +122,11 @@
 .position {
   display: grid;
   gap: 8px;
+}
+
+// A second role at the same company sits a little apart from the first.
+.position + .position {
+  margin-top: 10px;
 }
 
 .positionTitle {
@@ -186,7 +199,9 @@
   }
 }
 
-// On paper: black on white, smaller type, no buttons, and no entry split across pages.
+// On paper: black on white, smaller type, no buttons, two pages on A4 and on Letter.
+// Chrome overlaps the rows of a nested grid when a page break falls inside it, so the
+// lists are plain blocks here.
 @media print {
   .page {
     padding-bottom: 0;
@@ -194,7 +209,7 @@
 
   .head {
     gap: 3pt;
-    padding-bottom: 10pt;
+    padding-bottom: 8pt;
   }
 
   .name {
@@ -224,11 +239,23 @@
     text-decoration: none;
   }
 
+  .repo {
+    min-height: 0;
+    margin-block: 0;
+  }
+
+  // A short section stays on one page.
   .section {
     grid-template-columns: 27mm minmax(0, 1fr);
     gap: 4pt 5mm;
-    padding-block: 9pt;
+    padding-block: 6pt;
     border-top-color: #9a958b;
+    break-inside: avoid;
+  }
+
+  // Experience is longer than a page: it breaks between roles, never inside one.
+  .experience {
+    break-inside: auto;
   }
 
   .label {
@@ -236,22 +263,35 @@
     break-after: avoid;
   }
 
-  .companies {
-    gap: 10pt;
+  .companies,
+  .company,
+  .position,
+  .bullets {
+    display: block;
   }
 
-  .company {
-    gap: 4pt;
+  .company + .company {
+    margin-top: 7pt;
+  }
+
+  .company > * + * {
+    margin-top: 3pt;
   }
 
   .companyName {
     font-size: 11pt;
-    break-after: avoid;
   }
 
   .position {
-    gap: 3pt;
     break-inside: avoid;
+  }
+
+  .position > * + * {
+    margin-top: 2pt;
+  }
+
+  .position + .position {
+    margin-top: 5pt;
   }
 
   .line {
@@ -265,28 +305,29 @@
   .skills dd {
     max-width: none;
     font-size: 9.5pt;
-    line-height: 1.45;
+    line-height: 1.4;
     color: #26231e;
   }
 
-  .bullets {
-    gap: 1.5pt;
+  .bullets li {
+    break-inside: avoid;
 
-    li {
-      break-inside: avoid;
+    + li {
+      margin-top: 1pt;
     }
   }
 
   .rows {
-    gap: 3pt;
+    gap: 2pt;
     font-size: 9.5pt;
   }
 
   .skills {
-    gap: 3pt;
+    gap: 2pt;
 
     > div {
-      grid-template-columns: 24mm minmax(0, 1fr);
+      grid-template-columns: 20mm minmax(0, 1fr);
+      column-gap: 4mm;
     }
   }
 }

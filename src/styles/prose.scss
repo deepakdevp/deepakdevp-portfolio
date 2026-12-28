@@ -299,3 +299,49 @@
     border-bottom: 0;
   }
 }
+
+// On paper nothing scrolls: code wraps, a block stays on one page when it fits, and a
+// heading stays with the text under it.
+@media print {
+  .prose {
+    max-width: none;
+
+    h2,
+    h3,
+    h4 {
+      break-after: avoid;
+    }
+
+    .prose-image {
+      break-inside: avoid;
+    }
+  }
+
+  .code-frame {
+    overflow: visible;
+    break-inside: avoid;
+
+    pre {
+      overflow: visible;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    code {
+      min-width: 0;
+    }
+  }
+
+  .code-bar {
+    break-after: avoid;
+  }
+
+  .code-copy {
+    display: none;
+  }
+
+  .table-frame {
+    overflow: visible;
+    break-inside: avoid;
+  }
+}

@@ -77,7 +77,10 @@ export default function Resume() {
         <p className={styles.summary}>{resume.summary}</p>
       </section>
 
-      <section className={styles.section} aria-labelledby="resume-experience">
+      <section
+        className={`${styles.section} ${styles.experience}`}
+        aria-labelledby="resume-experience"
+      >
         <h2 className={styles.label} id="resume-experience">
           {about.work.title}
         </h2>
@@ -123,7 +126,7 @@ export default function Resume() {
           <div className={styles.company}>
             <div className={styles.line}>
               <h3 className={styles.companyName}>{openSource.project}</h3>
-              <a className={`mono ${styles.contact}`} href={openSource.url}>
+              <a className={`mono ${styles.contact} ${styles.repo}`} href={openSource.url}>
                 {printable(openSource.url)}
               </a>
             </div>
