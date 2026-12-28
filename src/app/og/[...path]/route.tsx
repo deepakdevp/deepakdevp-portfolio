@@ -6,7 +6,9 @@ import { shareCards } from "@/utils/share";
 
 // Share images, 1200 by 630. Every one is drawn while the site builds and served as a
 // file: nothing is fetched or rendered when a link is shared, and no address can make the
-// site draw a card with someone else's text on it.
+// site draw a card with someone else's text on it. The fonts are the files in
+// `assets/fonts`; for a character they lack (Japanese, emoji) `next/og` downloads a
+// fallback during the build.
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -38,27 +40,34 @@ function Title({ text, emphasis }: { text: string; emphasis?: string }) {
   const start = emphasis ? text.indexOf(emphasis) : -1;
   if (!emphasis || start === -1) return <span style={{ textWrap: "balance" }}>{text}</span>;
 
-  const parts = [
-    { text: text.slice(0, start), marked: false },
-    { text: emphasis, marked: true },
-    { text: text.slice(start + emphasis.length), marked: false },
-  ];
-  const words = parts.flatMap((part) =>
-    part.text
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((word) => ({ word, marked: part.marked })),
-  );
+  const end = start + emphasis.length;
+
+  // A word is cut where the italic phrase starts or ends inside it, so punctuation that
+  // touches the phrase stays on its word instead of wrapping or standing apart.
+  const words = [...text.matchAll(/\S+/g)].map((match) => {
+    const from = match.index;
+    const to = from + match[0].length;
+    const cuts = [from, ...[start, end].filter((at) => at > from && at < to), to];
+    return cuts.slice(0, -1).map((at, index) => ({
+      text: text.slice(at, cuts[index + 1]),
+      marked: at >= start && at < end,
+    }));
+  });
 
   return (
     <span style={{ display: "flex", flexWrap: "wrap", columnGap: "0.24em" }}>
-      {words.map(({ word, marked }, index) => (
-        <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list drawn once
-          key={index}
-          style={marked ? { fontStyle: "italic", color: accent } : undefined}
-        >
-          {word}
+      {words.map((pieces, index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list drawn once
+        <span key={index} style={{ display: "flex" }}>
+          {pieces.map((piece, at) => (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list drawn once
+              key={at}
+              style={piece.marked ? { fontStyle: "italic", color: accent } : undefined}
+            >
+              {piece.text}
+            </span>
+          ))}
         </span>
       ))}
     </span>

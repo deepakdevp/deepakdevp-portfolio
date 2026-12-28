@@ -78,12 +78,15 @@ A post is an `.mdx` file in `src/app/blog/posts/`; a project is one in
 | `summary`     | both     | Lists, meta description, share preview                   |
 | `tag`         | posts    | One label                                                |
 | `images`      | projects | Paths under `public/`; the first is the cover            |
+| `image`       | both     | Optional picture for share previews; see below           |
 | `tags`        | projects | Stack labels                                             |
 | `team`        | projects | `name`, `role`, `avatar`, `linkedIn`                     |
 | `link`        | projects | Optional public address                                  |
 | `featured`    | projects | `true` shows it as a case study, ahead of side projects  |
 
-A new post or project gets its sitemap entry and its share image at the next build.
+A new post or project gets its sitemap entry and its share image at the next build. A post
+with `image`, or a project with `image` or `images`, is shared with that picture in place of
+the drawn card, so it must be a landscape picture, about 1200 by 630.
 
 ## Rules
 
@@ -116,8 +119,12 @@ A new post or project gets its sitemap entry and its share image at the next bui
 - After deleting a route, run `rm -rf .next` before `pnpm typecheck`; the old route's generated
   types are still there.
 - `pnpm start` keeps serving the build it started with. Restart it after `pnpm build`.
-- Print styles are in two places: the site-wide block at the end of `globals.scss` (light theme
-  on white, no header or footer) and the résumé's own in `resume.module.scss`.
+- Print styles are `@media print` blocks: the site-wide one near the end of `globals.scss` (light
+  theme on white) and others beside what they style (`prose.scss` and the header, footer, article
+  and résumé modules).
+- The share images use only the fonts in `src/assets/fonts`. A title with characters they lack
+  (Japanese, emoji) makes the build download a fallback, and prints empty boxes if that fails.
+  Add a font file there before using such a title.
 
 ## Commits
 
