@@ -13,7 +13,8 @@ export function CopyButton() {
     if (!code) return;
 
     try {
-      await navigator.clipboard.writeText(code.innerText);
+      // An empty line is rendered as a span holding one space; copy it as an empty line.
+      await navigator.clipboard.writeText(code.innerText.replace(/^[ \t]+$/gm, ""));
       setCopied(true);
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setCopied(false), 1800);

@@ -8,6 +8,9 @@ export type TocItem = {
 };
 
 // Returns a function that turns heading text into an id unique within one document.
+// Spaces become hyphens and punctuation is dropped ("What's next" is `whats-next`,
+// "Node.js" is `nodejs`), as the site did before the redesign, so old links to an English
+// heading still land. Letters of every script are kept.
 export function createSlugger() {
   const seen = new Map<string, number>();
 
@@ -16,7 +19,9 @@ export function createSlugger() {
       text
         .toLowerCase()
         .replace(/&/g, " and ")
-        .replace(/[^\p{L}\p{N}]+/gu, "-")
+        .replace(/\s+/g, "-")
+        .replace(/[^\p{L}\p{N}_-]+/gu, "")
+        .replace(/-{2,}/g, "-")
         .replace(/^-+|-+$/g, "") || "section";
 
     const count = seen.get(base) ?? 0;

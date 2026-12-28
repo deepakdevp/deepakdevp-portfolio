@@ -36,6 +36,20 @@ function withoutTitleHeading(content: string, title: string) {
   return content.slice(match[0].length);
 }
 
+// Dates are kept as "YYYY-MM-DD" strings. YAML turns an unquoted date into a `Date`, so
+// that is put back into a string. Anything else stops the build and names the file.
+function isoDate(value: unknown, filePath: string) {
+  const text = value instanceof Date ? value.toISOString() : String(value ?? "").trim();
+  const date = text.slice(0, 10);
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error(
+      `${path.basename(filePath)}: publishedAt must be a date such as 2026-03-08, found "${text}"`,
+    );
+  }
+  return date;
+}
+
 function readEntry(filePath: string): ContentEntry {
   const { data, content } = matter(fs.readFileSync(filePath, "utf-8"));
   const title: string = data.title || "";
@@ -45,7 +59,7 @@ function readEntry(filePath: string): ContentEntry {
     content: withoutTitleHeading(content, title),
     metadata: {
       title,
-      publishedAt: String(data.publishedAt || ""),
+      publishedAt: isoDate(data.publishedAt, filePath),
       summary: data.summary || "",
       image: data.image || "",
       images: data.images || [],

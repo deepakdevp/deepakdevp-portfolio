@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { RevealObserver } from "@/components/Reveal";
 import { baseURL, home, person } from "@/resources";
 import { mono, sans, serif } from "@/resources/fonts";
+import { themeColors } from "@/resources/theme";
 
 // Site-wide defaults only. Each page sets its own canonical link and share tags, so a
 // route without metadata (the 404 page) does not inherit the home page's.
@@ -19,20 +20,25 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#11100e" },
+    { media: "(prefers-color-scheme: light)", color: themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: themeColors.dark },
   ],
 };
 
 // Runs before first paint. It applies the saved theme (or the system's) so the page never
-// flashes the wrong one, and marks the document as scripted so reveal animations may hide
-// content they know they can show again.
-const bootScript = `(function(){var d=document.documentElement;try{var s=localStorage.getItem("data-theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","light");}if("IntersectionObserver" in window){d.setAttribute("data-js","");}})();`;
+// flashes the wrong one. A browser that refuses storage still gets the system's theme.
+//
+// It also marks the document as scripted, which lets reveal animations hide content below
+// the fold. Only `RevealObserver` can show that content again, so if it has not started
+// within three seconds (the bundle failed to load, or React failed), the mark is taken
+// back and everything is visible.
+const bootScript = `(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem("data-theme");}catch(e){}var t=s==="light"||s==="dark"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.setAttribute("data-theme",t);if("IntersectionObserver" in window){d.setAttribute("data-js","");setTimeout(function(){if(!d.hasAttribute("data-reveal-ready")){d.removeAttribute("data-js");}},3000);}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${sans.variable} ${mono.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
