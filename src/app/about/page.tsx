@@ -1,8 +1,12 @@
-import { Avatar, Button, Column, Flex, Heading, Icon, Tag, Text } from "@once-ui-system/core";
-import styles from "@/components/about/about.module.scss";
+import Image from "next/image";
+import { Contact } from "@/components/Contact";
+import { ArrowUpRight } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
+import { TokyoClock } from "@/components/TokyoClock";
 import { about, person, social } from "@/resources";
+import { groupByCompany } from "@/utils/experience";
 import { buildMetadata, personSchema } from "@/utils/seo";
+import styles from "./about.module.scss";
 
 export const metadata = buildMetadata({
   title: about.title,
@@ -11,194 +15,187 @@ export const metadata = buildMetadata({
 });
 
 export default function About() {
+  const companies = groupByCompany(about.work.experiences);
+  const links = [
+    ...(about.calendar.display ? [{ name: "Book a call", link: about.calendar.link }] : []),
+    ...social,
+  ];
+
   return (
-    <Column maxWidth="m">
+    <>
       <JsonLd data={personSchema()} />
-      <Flex fillWidth mobileDirection="column" horizontal="center">
-        <Column
-          className={styles.avatar}
-          position="sticky"
-          minWidth="160"
-          paddingX="l"
-          paddingBottom="xl"
-          gap="m"
-          flex={3}
-          horizontal="center"
-        >
-          <Avatar src={person.avatar} size="xl" />
-          <Flex gap="8" vertical="center">
-            <Icon onBackground="accent-weak" name="globe" />
-            {person.location}
-          </Flex>
-          <Flex wrap gap="8">
-            {person.languages.map((language) => (
-              <Tag key={language} size="l">
-                {language}
-              </Tag>
-            ))}
-          </Flex>
-        </Column>
-        <Column className={styles.blockAlign} flex={9} maxWidth={40}>
-          <Column fillWidth minHeight="160" vertical="center" marginBottom="32">
-            <Heading as="h1" className={styles.textAlign} variant="display-strong-xl">
-              {person.name}
-            </Heading>
-            <Text
-              className={styles.textAlign}
-              variant="display-default-xs"
-              onBackground="neutral-weak"
-            >
-              {person.role} at {person.employer}
-            </Text>
-            <Flex
-              className={styles.blockAlign}
-              paddingTop="20"
-              paddingBottom="8"
-              gap="8"
-              wrap
-              horizontal="center"
-              fitWidth
-              data-border="rounded"
-            >
-              {social.map((item) => (
-                <Button
-                  key={item.name}
+      <div className={`container ${styles.layout}`}>
+        <aside className={`rise ${styles.aside}`}>
+          <div className={`bezel ${styles.portrait}`}>
+            <Image
+              src={person.avatar}
+              alt={`Illustrated portrait of ${person.name}`}
+              width={480}
+              height={480}
+              sizes="(max-width: 899px) 160px, 240px"
+              priority
+            />
+          </div>
+          <dl className={styles.facts}>
+            <div>
+              <dt className="mono">Based in</dt>
+              <dd>{person.location}</dd>
+            </div>
+            <div>
+              <dt className="mono">Local time</dt>
+              <dd>
+                <TokyoClock timeZone={person.timeZone} /> JST
+              </dd>
+            </div>
+            <div>
+              <dt className="mono">Languages</dt>
+              <dd>{person.languages.join(", ")}</dd>
+            </div>
+          </dl>
+          <ul className={styles.links}>
+            {links.map((item) => (
+              <li key={item.name}>
+                <a
+                  className="text-link"
                   href={item.link}
-                  prefixIcon={item.icon}
-                  label={item.name}
-                  size="s"
-                  weight="default"
-                  variant="secondary"
-                />
-              ))}
-              {about.calendar.display && (
-                <Button
-                  href={about.calendar.link}
-                  prefixIcon="calendar"
-                  label="Book a call"
-                  size="s"
-                  weight="default"
-                  variant="secondary"
-                />
-              )}
-            </Flex>
-          </Column>
+                  {...(item.link.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  {item.name}
+                  <ArrowUpRight />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+
+        <div className={styles.main}>
+          <header className={styles.head}>
+            <p className="mono rise">{about.label}</p>
+            <h1 className="title rise" style={{ "--rise-delay": "60ms" } as React.CSSProperties}>
+              {person.name}
+            </h1>
+            <p className="lede rise" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>
+              {person.role} at {person.employer}, {person.location}.
+            </p>
+          </header>
 
           {about.intro.display && (
-            <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
+            <section
+              className={`rise ${styles.intro}`}
+              style={{ "--rise-delay": "180ms" } as React.CSSProperties}
+              aria-label={about.intro.title}
+            >
               {about.intro.paragraphs.map((paragraph) => (
-                <Text as="p" key={paragraph}>
-                  {paragraph}
-                </Text>
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
-            </Column>
+            </section>
           )}
 
           {about.work.display && (
-            <>
-              <Heading as="h2" variant="display-strong-s" marginBottom="m">
+            <section className={styles.block} aria-labelledby="experience">
+              <h2 className={`heading ${styles.blockTitle}`} id="experience">
                 {about.work.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.work.experiences.map((experience) => (
-                  <Column key={`${experience.company}-${experience.role}`} fillWidth>
-                    <Flex fillWidth horizontal="space-between" vertical="end" marginBottom="4">
-                      <Text as="h3" variant="heading-strong-l">
-                        {experience.company}
-                      </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {experience.timeframe}
-                      </Text>
-                    </Flex>
-                    <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                      {experience.role}
-                      {experience.location ? ` · ${experience.location}` : ""}
-                    </Text>
-                    <Column as="ul" gap="16">
-                      {experience.achievements.map((achievement) => (
-                        <Text as="li" variant="body-default-m" key={achievement}>
-                          {achievement}
-                        </Text>
+              </h2>
+              <div className={styles.companies}>
+                {companies.map((company) => (
+                  <article key={company.company} className={styles.company} data-reveal>
+                    <p className={`mono ${styles.when}`}>{company.timeframe}</p>
+                    <div className={styles.companyBody}>
+                      <h3 className={styles.companyName}>{company.company}</h3>
+                      {company.roles.map((role) => (
+                        <div key={`${role.role}-${role.timeframe}`} className={styles.role}>
+                          <p className={styles.roleTitle}>
+                            <span>{role.role}</span>
+                            <span className="mono">
+                              {[company.roles.length > 1 ? role.timeframe : null, role.location]
+                                .filter(Boolean)
+                                .join(" / ")}
+                            </span>
+                          </p>
+                          <ul className={styles.achievements}>
+                            {role.achievements.map((achievement) => (
+                              <li key={achievement.slice(0, 40)}>{achievement}</li>
+                            ))}
+                          </ul>
+                          {role.stack && (
+                            <ul className="tags" aria-label="Stack">
+                              {role.stack.map((item) => (
+                                <li key={item} className="tag">
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
                       ))}
-                    </Column>
-                    {experience.stack && (
-                      <Flex wrap gap="8" paddingTop="m">
-                        {experience.stack.map((item) => (
-                          <Tag key={item} size="s">
-                            {item}
-                          </Tag>
-                        ))}
-                      </Flex>
-                    )}
-                  </Column>
+                    </div>
+                  </article>
                 ))}
-              </Column>
-            </>
+              </div>
+            </section>
           )}
 
           {about.studies.display && (
-            <>
-              <Heading as="h2" variant="display-strong-s" marginBottom="m">
+            <section className={styles.block} aria-labelledby="education">
+              <h2 className={`heading ${styles.blockTitle}`} id="education">
                 {about.studies.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.studies.institutions.map((institution) => (
-                  <Column key={institution.name} fillWidth gap="4">
-                    <Text as="h3" variant="heading-strong-l">
-                      {institution.name}
-                    </Text>
-                    <Text variant="heading-default-xs" onBackground="neutral-weak">
-                      {institution.description}
-                    </Text>
-                    <Text variant="body-default-m" onBackground="neutral-weak">
-                      {institution.detail}
-                    </Text>
-                  </Column>
-                ))}
-              </Column>
-            </>
+              </h2>
+              {about.studies.institutions.map((institution) => (
+                <div key={institution.name} className={styles.entry} data-reveal>
+                  <h3 className={styles.companyName}>{institution.name}</h3>
+                  <p>{institution.description}</p>
+                  <p className="muted">{institution.detail}</p>
+                </div>
+              ))}
+            </section>
           )}
 
           {about.certifications.display && (
-            <>
-              <Heading as="h2" variant="display-strong-s" marginBottom="m">
+            <section className={styles.block} aria-labelledby="certifications">
+              <h2 className={`heading ${styles.blockTitle}`} id="certifications">
                 {about.certifications.title}
-              </Heading>
-              <Column as="ul" fillWidth gap="8" marginBottom="40">
+              </h2>
+              <ul className={styles.certs} data-reveal>
                 {about.certifications.items.map((item) => (
-                  <Text as="li" variant="body-default-m" key={item.name}>
-                    {item.name}, {item.issuer}, {item.date}
-                  </Text>
+                  <li key={item.name}>
+                    <span>{item.name}</span>
+                    <span className="mono">
+                      {item.issuer} / {item.date}
+                    </span>
+                  </li>
                 ))}
-              </Column>
-            </>
+              </ul>
+            </section>
           )}
 
           {about.technical.display && (
-            <>
-              <Heading as="h2" variant="display-strong-s" marginBottom="m">
+            <section className={styles.block} aria-labelledby="skills">
+              <h2 className={`heading ${styles.blockTitle}`} id="skills">
                 {about.technical.title}
-              </Heading>
-              <Column fillWidth gap="l">
+              </h2>
+              <dl className={styles.skills} data-reveal>
                 {about.technical.skills.map((group) => (
-                  <Column key={group.title} fillWidth gap="8">
-                    <Text as="h3" variant="heading-strong-l">
-                      {group.title}
-                    </Text>
-                    <Flex wrap gap="8">
-                      {group.items.map((item) => (
-                        <Tag key={item} size="m">
-                          {item}
-                        </Tag>
-                      ))}
-                    </Flex>
-                  </Column>
+                  <div key={group.title}>
+                    <dt className="mono">{group.title}</dt>
+                    <dd>
+                      <ul className="tags">
+                        {group.items.map((item) => (
+                          <li key={item} className="tag">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
                 ))}
-              </Column>
-            </>
+              </dl>
+            </section>
           )}
-        </Column>
-      </Flex>
-    </Column>
+        </div>
+      </div>
+      <Contact />
+    </>
   );
 }

@@ -1,36 +1,41 @@
-export function formatDate(date: string, includeRelative = false) {
-  const currentDate = new Date();
+// Dates are plain "YYYY-MM-DD" strings in frontmatter. They are formatted from the string
+// itself, never through `Date`, so the server and every visitor's browser print the same day.
 
-  if (!date.includes("T")) {
-    date = `${date}T00:00:00`;
-  }
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
 
-  const targetDate = new Date(date);
-  const yearsAgo = currentDate.getFullYear() - targetDate.getFullYear();
-  const monthsAgo = currentDate.getMonth() - targetDate.getMonth();
-  const daysAgo = currentDate.getDate() - targetDate.getDate();
+function parts(date: string) {
+  const [year, month, day] = date.slice(0, 10).split("-").map(Number);
+  return { year, month, day };
+}
 
-  let formattedDate = "";
+// "7 March 2026", or "7 Mar 2026" when short.
+export function formatDate(date: string, short = false) {
+  const { year, month, day } = parts(date);
+  const name = MONTHS[month - 1] ?? "";
+  return `${day} ${short ? name.slice(0, 3) : name} ${year}`;
+}
 
-  if (yearsAgo > 0) {
-    formattedDate = `${yearsAgo}y ago`;
-  } else if (monthsAgo > 0) {
-    formattedDate = `${monthsAgo}mo ago`;
-  } else if (daysAgo > 0) {
-    formattedDate = `${daysAgo}d ago`;
-  } else {
-    formattedDate = "Today";
-  }
+// "7 Mar", for lists that already show the year.
+export function formatDayMonth(date: string) {
+  const { month, day } = parts(date);
+  return `${day} ${(MONTHS[month - 1] ?? "").slice(0, 3)}`;
+}
 
-  const fullDate = targetDate.toLocaleString("en-us", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-
-  if (!includeRelative) {
-    return fullDate;
-  }
-
-  return `${fullDate} (${formattedDate})`;
+// "2026-03" becomes "March 2026".
+export function formatMonth(key: string) {
+  const [year, month] = key.split("-").map(Number);
+  return `${MONTHS[month - 1] ?? ""} ${year}`;
 }

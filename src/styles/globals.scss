@@ -1,0 +1,533 @@
+// Design tokens, reset, base typography and the handful of shared classes.
+// Page layout lives in the SCSS modules next to each page and component.
+
+@mixin light-tokens {
+  color-scheme: light;
+
+  --bg: #f6f3ec;
+  --surface: #fbf9f4;
+  --surface-sunk: #efebe1;
+  --ink: #1a1814;
+  --ink-2: #57524a;
+  --ink-3: #686259;
+  --rule: rgba(26, 24, 20, 0.12);
+  --rule-strong: rgba(26, 24, 20, 0.24);
+  --accent: #b0371f;
+  --accent-ink: #fbf9f4;
+  --accent-wash: rgba(176, 55, 31, 0.08);
+  --nav-bg: rgba(251, 249, 244, 0.78);
+  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 30px 60px -36px rgba(74, 52, 28, 0.28);
+  --shadow-nav: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 12px 32px -18px rgba(74, 52, 28, 0.3);
+  --grain-opacity: 0.12;
+
+  --code-keyword: #b0371f;
+  --code-string: #4f6b2a;
+  --code-constant: #8a5a00;
+  --code-function: #2f5d8a;
+}
+
+@mixin dark-tokens {
+  color-scheme: dark;
+
+  --bg: #11100e;
+  --surface: #191815;
+  --surface-sunk: #0c0b0a;
+  --ink: #efebe3;
+  --ink-2: #b5afa3;
+  --ink-3: #8f897e;
+  --rule: rgba(239, 235, 227, 0.13);
+  --rule-strong: rgba(239, 235, 227, 0.26);
+  --accent: #f0704f;
+  --accent-ink: #11100e;
+  --accent-wash: rgba(240, 112, 79, 0.1);
+  --nav-bg: rgba(25, 24, 21, 0.78);
+  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+  --shadow-nav: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+  --grain-opacity: 0.12;
+
+  --code-keyword: #f0704f;
+  --code-string: #a9c27e;
+  --code-constant: #e0b25a;
+  --code-function: #8fb6dc;
+}
+
+:root {
+  @include light-tokens;
+
+  --font-display: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body:
+    var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+    "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  --font-code: var(--font-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-max: 1120px;
+  --page-pad: clamp(20px, 5vw, 40px);
+  --section-gap: clamp(72px, 11vw, 136px);
+  --measure: 65ch;
+
+  // Layers: page content, the paper grain, the floating navigation, the skip link.
+  --z-grain: 1;
+  --z-nav: 40;
+  --z-skip: 50;
+}
+
+// Saved choice, set on <html> by the inline script in the root layout.
+:root[data-theme="dark"] {
+  @include dark-tokens;
+}
+
+// Without JavaScript there is no data-theme, so follow the system.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-tokens;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+main {
+  flex: 1;
+  position: relative;
+  padding-top: clamp(104px, 14vw, 152px);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+// Paper grain: one fixed layer that never scrolls and never takes clicks.
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.46 0 0 0 0 0.4 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: var(--z-skip);
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform 0.3s var(--ease);
+
+  &:focus-visible {
+    transform: none;
+    outline-offset: 2px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+.section {
+  padding-block: calc(var(--section-gap) / 2);
+}
+
+// The opening of a list page: a mono line, the title, a lede.
+.page-head {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+// Type roles.
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 1.35rem + 6vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+
+  em {
+    font-style: italic;
+    color: var(--accent);
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.45rem + 2.3vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.018em;
+
+  em {
+    font-style: italic;
+  }
+}
+
+.lede {
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 38em;
+}
+
+.mono {
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+// Numbered section header: "01" in mono, the name in serif, an optional link on the right.
+.section-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: clamp(16px, 3vw, 32px);
+  row-gap: 8px;
+  padding-bottom: clamp(20px, 3vw, 28px);
+  margin-bottom: clamp(28px, 5vw, 56px);
+  border-bottom: 1px solid var(--rule-strong);
+
+  .mono {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 560px) {
+  .section-head {
+    grid-template-columns: auto 1fr;
+
+    .text-link {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// Inline link with an underline that draws in.
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 calc(50% + 0.75em);
+  background-size: 0 1px;
+  transition:
+    background-size 0.5s var(--ease),
+    color 0.3s var(--ease);
+
+  svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    transition: transform 0.5s var(--ease);
+  }
+
+  &:hover {
+    background-size: 100% 1px;
+    color: var(--accent);
+
+    svg {
+      transform: translate(2px, -1px);
+    }
+  }
+}
+
+// Primary action: a pill with the arrow set in its own circle.
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 6px 6px 6px 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 500;
+  font-size: 0.9875rem;
+  transition:
+    transform 0.4s var(--ease),
+    background-color 0.3s var(--ease);
+
+  .button-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    transition: transform 0.5s var(--ease);
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &:hover .button-icon {
+    transform: translateX(2px) scale(1.06);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+// A framed image: an outer tray with a hairline, and the picture set inside it.
+.bezel {
+  padding: 6px;
+  border-radius: 22px;
+  background: var(--surface-sunk);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-soft);
+
+  > * {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+}
+
+// The seal: a small vermilion stamp with the initials.
+.seal {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent-ink) 55%, transparent);
+  transform: rotate(-4deg);
+  user-select: none;
+}
+
+// Scroll reveal. Content is only hidden when the inline script has confirmed that
+// JavaScript and IntersectionObserver are there to show it again.
+html[data-js] [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html[data-js] [data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Above-the-fold entrance, in plain CSS so it also runs without JavaScript.
+.rise {
+  animation: rise 0.9s var(--ease) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .rise {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .grain {
+    display: none;
+  }
+
+  html[data-js] [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// The skip link moves focus here; the page itself needs no focus ring.
+main:focus {
+  outline: none;
+}

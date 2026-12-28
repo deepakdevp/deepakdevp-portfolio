@@ -1,27 +1,162 @@
-@use "./breakpoints.scss" as breakpoints;
-
-.position {
-    position: sticky;
-    top: 0;
+.header {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  justify-content: center;
+  padding-inline: 12px;
+  pointer-events: none;
 }
 
-.mask {
-    pointer-events: none;
-    backdrop-filter: blur(0.5rem);
-    background: linear-gradient(to bottom, var(--page-background), var(--static-transparent));
-    mask-image: linear-gradient(rgba(0,0,0) 25%, rgba(0, 0, 0, 0) 100%);
-    mask-size: 100% 100%;
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--nav-bg);
+  box-shadow: var(--shadow-nav);
+  // Unprefixed only: the build adds -webkit- for Safari. Writing both by hand made it
+  // keep just the prefixed one, which Chrome and Firefox ignore.
+  backdrop-filter: blur(16px) saturate(1.5);
+  pointer-events: auto;
+
+  // Without the blur, page text would read through the pill.
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--surface);
+  }
 }
 
-@media (max-width: breakpoints.$s) {
-    .position {
-        top: auto;
-        position: fixed;
-        bottom: var(--static-space-24);
-    }
+.home {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: transform 0.5s var(--ease);
 
-    .mask {
-        transform: rotate(180deg);
-        bottom: 0;
+  &:hover {
+    transform: rotate(-6deg) scale(1.06);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition:
+    color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+
+  &:hover {
+    color: var(--ink);
+    background: var(--accent-wash);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  // The current page gets ink text and a small vermilion dot.
+  &[aria-current="page"] {
+    color: var(--ink);
+    padding-left: 24px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      margin-top: -2.5px;
+      border-radius: 50%;
+      background: var(--accent);
     }
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  margin-inline: 4px;
+  background: var(--rule-strong);
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition:
+    color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.7s var(--ease);
+  }
+
+  &:hover {
+    color: var(--ink);
+    background: var(--accent-wash);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+:global(:root[data-theme="dark"]) .toggle svg {
+  transform: rotate(180deg);
+}
+
+// Very narrow phones: tighter links so the pill still fits.
+@media (max-width: 359px) {
+  .link {
+    padding: 0 9px;
+    font-size: 0.875rem;
+
+    &[aria-current="page"] {
+      padding-left: 18px;
+
+      &::before {
+        left: 7px;
+      }
+    }
+  }
+
+  .divider {
+    margin-inline: 1px;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
+  }
 }

@@ -1,0 +1,226 @@
+.layout {
+  display: grid;
+  gap: 40px clamp(40px, 7vw, 96px);
+  padding-bottom: calc(var(--section-gap) / 2);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  // The facts stay in view while the history scrolls.
+  .aside {
+    position: sticky;
+    top: 104px;
+  }
+}
+
+.aside {
+  display: grid;
+  gap: 24px;
+}
+
+.portrait {
+  width: 160px;
+
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 900px) {
+  .portrait {
+    width: 100%;
+  }
+}
+
+.facts {
+  display: grid;
+  gap: 14px;
+  padding-block: 18px;
+  border-block: 1px solid var(--rule);
+
+  dd {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+}
+
+@media (min-width: 520px) and (max-width: 899px) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+@media (min-width: 900px) {
+  .links {
+    display: grid;
+    justify-items: start;
+  }
+}
+
+.main {
+  min-width: 0;
+}
+
+.head {
+  display: grid;
+  gap: 14px;
+}
+
+.intro {
+  display: grid;
+  gap: 1.1em;
+  max-width: var(--measure);
+  margin-top: clamp(32px, 5vw, 48px);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+
+  p:first-child {
+    color: var(--ink);
+  }
+}
+
+.block {
+  margin-top: clamp(64px, 9vw, 104px);
+}
+
+.blockTitle {
+  padding-bottom: clamp(16px, 2.5vw, 24px);
+  margin-bottom: clamp(24px, 4vw, 40px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.companies {
+  display: grid;
+}
+
+.company {
+  display: grid;
+  gap: 8px 32px;
+  padding-block: clamp(24px, 4vw, 36px);
+
+  & + & {
+    border-top: 1px solid var(--rule);
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 700px) {
+  .company {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+  }
+
+  .when {
+    padding-top: 0.55rem;
+  }
+}
+
+.companyBody {
+  display: grid;
+  gap: 22px;
+}
+
+.companyName {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.625rem, 1.4rem + 1vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.role {
+  display: grid;
+  gap: 12px;
+}
+
+.roleTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.achievements {
+  display: grid;
+  gap: 8px;
+  max-width: var(--measure);
+  padding-left: 1.2em;
+  list-style: none;
+  font-size: 0.9875rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+
+  li {
+    position: relative;
+
+    // An en dash in place of a bullet. A glyph sits on the text's own baseline, so it
+    // stays sharp where a 1px box at a fractional offset would blur.
+    &::before {
+      content: "\2013";
+      position: absolute;
+      left: -1.2em;
+      color: var(--accent);
+    }
+  }
+}
+
+.entry {
+  display: grid;
+  gap: 8px;
+  max-width: var(--measure);
+}
+
+.certs {
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 500;
+
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+}
+
+.skills {
+  display: grid;
+  gap: 20px;
+
+  > div {
+    display: grid;
+    gap: 8px 32px;
+  }
+
+  dt {
+    padding-top: 0.3rem;
+  }
+}
+
+@media (min-width: 700px) {
+  .skills > div {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+  }
+}

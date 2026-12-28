@@ -1,42 +1,71 @@
-import { Flex, IconButton, SmartLink, Text } from "@once-ui-system/core";
-import { person, social } from "@/resources";
+import Link from "next/link";
+import { navigation, person, social } from "@/resources";
 import styles from "./Footer.module.scss";
+import { ArrowUpRight } from "./Icons";
+import { TokyoClock } from "./TokyoClock";
 
-export const Footer = () => {
-  const currentYear = new Date().getFullYear();
+export function Footer() {
+  const year = new Date().getFullYear();
 
   return (
-    <Flex as="footer" fillWidth padding="8" horizontal="center" mobileDirection="column">
-      <Flex
-        className={styles.mobile}
-        maxWidth="m"
-        paddingY="8"
-        paddingX="16"
-        gap="16"
-        horizontal="space-between"
-        vertical="center"
-      >
-        <Text variant="body-default-s" onBackground="neutral-strong">
-          <Text onBackground="neutral-weak">© {currentYear}</Text>
-          <Text paddingX="4">{person.name}</Text>
-        </Text>
-        <Flex gap="16">
-          {social.map(
-            (item) =>
-              item.link && (
-                <IconButton
-                  key={item.name}
+    <footer className={styles.footer}>
+      <div className={`container ${styles.inner}`}>
+        <div className={styles.brand}>
+          <span className="seal" aria-hidden="true">
+            DP
+          </span>
+          <div>
+            <p className={styles.name}>{person.name}</p>
+            <p className="mono">
+              {person.role}, {person.location}
+            </p>
+          </div>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul className={styles.list}>
+            <li>
+              <Link className={styles.link} href="/">
+                Home
+              </Link>
+            </li>
+            {navigation.map((item) => (
+              <li key={item.href}>
+                <Link className={styles.link} href={item.href}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <ul className={styles.list} aria-label="Elsewhere">
+          {social.map((item) => {
+            const external = item.link.startsWith("http");
+            return (
+              <li key={item.name}>
+                <a
+                  className={styles.link}
                   href={item.link}
-                  icon={item.icon}
-                  tooltip={item.name}
-                  size="s"
-                  variant="ghost"
-                />
-              ),
-          )}
-        </Flex>
-      </Flex>
-      <Flex height="80" show="s"></Flex>
-    </Flex>
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {item.name}
+                  <ArrowUpRight />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p className={`mono ${styles.legal}`}>
+          <span>
+            © {year} {person.name}
+          </span>
+          <span>
+            Tokyo <TokyoClock timeZone={person.timeZone} /> JST
+          </span>
+        </p>
+      </div>
+    </footer>
   );
-};
+}

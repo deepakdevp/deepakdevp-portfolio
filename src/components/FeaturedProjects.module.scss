@@ -1,0 +1,67 @@
+// Featured projects: picture and text side by side, swapping sides each row.
+.features {
+  display: grid;
+  gap: clamp(56px, 8vw, 104px);
+}
+
+.feature {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 24px clamp(32px, 5vw, 64px);
+
+  &:hover {
+    .featureTitle {
+      color: var(--accent);
+    }
+
+    img {
+      transform: scale(1.025);
+    }
+
+    .featureMore svg {
+      transform: translateX(4px);
+    }
+  }
+}
+
+@media (min-width: 860px) {
+  .feature {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+
+    &:nth-child(even) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+      .featureMedia {
+        order: 2;
+      }
+    }
+  }
+}
+
+.featureBody {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.featureTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.625rem);
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+  transition: color 0.4s var(--ease);
+
+  // The whole row is one link.
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+}
+
+.featureMore {
+  margin-top: 2px;
+}

@@ -14,16 +14,16 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@once-ui-system/core": "^1.2.4",
-    "classnames": "^2.5.1",
     "gray-matter": "^4.0.3",
+    "image-size": "^2.4.0",
     "next": "^16.1.6",
     "next-mdx-remote": "^6.0.0",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "react-icons": "^5.5.0",
+    "rehype-pretty-code": "^0.14.6",
     "remark-gfm": "^4.0.1",
-    "sass": "^1.86.3"
+    "sass": "^1.86.3",
+    "shiki": "^4.8.2"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.1.4",
@@ -35,5 +35,12 @@
     "husky": "^9.1.7",
     "lint-staged": "^15.3.0",
     "typescript": "^5.8.3"
-  }
+  },
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4",
+    "ios_saf 16.4"
+  ]
 }
